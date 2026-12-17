@@ -14,14 +14,26 @@ npm run preview   # serve the built site
 
 ## Editing the page
 
-- **All words, prices and FAQs:** `src/data/site.ts`
+### With the CMS (no code)
+
+The site uses [Pages CMS](https://pagescms.org). Sign in there with GitHub,
+open `moosaraz-dev/repulsly`, and edit any section from the sidebar. Saving
+commits the change to GitHub, and the host rebuilds the live site.
+
+The CMS is set up in `.pages.yml`. Uploaded files go to `public/samples/`.
+
+### In code
+
+- **All words, prices and FAQs:** the JSON files in `src/data/content/`
+  (one per section, loaded by `src/data/site.ts`)
 - **Colors, fonts and spacing:** `src/styles/global.css`, under `:root`
 - **Sections:** `src/components/`, in page order in `src/pages/index.astro`
 
 ## Adding real samples
 
 1. Put the files in `public/samples/`. Use `.mp4` for shorts and `.webp` for carousel slides.
-2. Add an entry for each to `samples` in `src/data/site.ts`.
+2. Add an entry for each under **Samples** in the CMS, or to
+   `src/data/content/samples.json`. The CMS can upload the files for you.
 
 Until a sample is added, the "See it in action" section shows empty frames
 and asks the visitor for their own video. Add only real work made from real
@@ -29,7 +41,7 @@ videos.
 
 ## Still to confirm
 
-Search `src/data/site.ts` for `CONFIRM`:
+Not yet confirmed:
 
 - Whether we publish directly or hand over a scheduled content calendar
 - Turnaround time

@@ -1,0 +1,210 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Each entry below shows up as a section in the CMS sidebar and edits one
+# JSON file in src/data/content/. Saving in the CMS commits to GitHub,
+# which triggers a rebuild of the live site.
+
+media:
+  input: public/samples
+  output: /samples
+
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/content/settings.json
+    format: json
+    fields:
+      - { name: name, label: Business name, type: string, required: true }
+      - { name: url, label: Website address, type: string, required: true }
+      - name: contactEmail
+        label: Contact email
+        type: string
+        required: true
+        description: Every "Get a free sample" button opens an email to this address.
+      - name: title
+        label: Browser tab and Google title
+        type: string
+        description: Aim for under 60 characters.
+      - name: description
+        label: Google and social share description
+        type: text
+        description: Aim for under 160 characters.
+      - name: cta
+        label: Main button
+        type: object
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: subject, label: Email subject, type: string }
+          - { name: body, label: Email body, type: text }
+      - name: nav
+        label: Menu links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - name: href
+            label: Link
+            type: string
+            description: "Section links start with #, for example #pricing. Only change this if you know the section's id."
+
+  - name: hero
+    label: Hero (top of page)
+    type: file
+    path: src/data/content/hero.json
+    format: json
+    fields:
+      - { name: eyebrow, label: Small label above the headline, type: string }
+      - { name: tagline, label: Headline, type: string }
+      - { name: subhead, label: Text under the headline, type: text }
+      - { name: note, label: Small note under the button, type: string }
+
+  - name: problem
+    label: The problem
+    type: file
+    path: src/data/content/problem.json
+    format: json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: body, label: Paragraphs, type: text, list: true }
+      - { name: pullquote, label: Pull quote, type: string }
+
+  - name: how-it-works
+    label: How it works
+    type: file
+    path: src/data/content/how-it-works.json
+    format: json
+    fields:
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Step title, type: string }
+          - { name: body, label: Description, type: text }
+
+  - name: services
+    label: What you get
+    type: file
+    path: src/data/content/services.json
+    format: json
+    fields:
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [video, layers, message, briefcase, file, church, home, compass, mic, store]
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Description, type: text }
+          - { name: detail, label: Platforms, type: string }
+
+  - name: samples
+    label: Samples
+    type: file
+    path: src/data/content/samples.json
+    format: json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: subhead, label: Text under the heading, type: text }
+      - { name: label, label: Badge on each sample, type: string }
+      - name: samples
+        label: Samples
+        description: Real work made from real client videos only. While this list is empty, the page shows empty frames instead.
+        type: object
+        list: true
+        fields:
+          - name: kind
+            label: Type
+            type: select
+            required: true
+            options:
+              values: [short, carousel]
+          - { name: title, label: Title, type: string, description: 'For example "Short from a Sunday sermon"' }
+          - { name: source, label: Source, type: string, description: 'For example "Made from one 42-minute sermon"' }
+          - name: src
+            label: File
+            type: file
+            required: true
+            description: An .mp4 for a short, or a .webp/.jpg image for a carousel.
+          - name: poster
+            label: Video cover image (shorts only)
+            type: image
+
+  - name: pricing
+    label: Pricing
+    type: file
+    path: src/data/content/pricing.json
+    format: json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: subhead, label: Text under the heading, type: text }
+      - { name: blogNote, label: Blog posts footnote, type: text }
+      - { name: perVideoNote, label: Per-video note, type: text }
+      - name: plans
+        label: Plans
+        description: The "pieces of content a month" total is added up from the items automatically.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Plan name, type: string }
+          - { name: price, label: Price per month (USD), type: number }
+          - { name: blurb, label: Short description, type: string }
+          - name: items
+            label: What's included
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Item, type: string }
+              - { name: value, label: Amount per month (0 shows a dash), type: number }
+          - name: perVideo
+            label: Most taken from any one video
+            type: object
+            fields:
+              - { name: shorts, label: Shorts, type: number }
+              - { name: carousels, label: Carousels, type: number }
+
+  - name: audiences
+    label: Who it's for
+    type: file
+    path: src/data/content/audiences.json
+    format: json
+    fields:
+      - name: audiences
+        label: Audiences
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [video, layers, message, briefcase, file, church, home, compass, mic, store]
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Description, type: text }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/data/content/faq.json
+    format: json
+    fields:
+      - name: faqs
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+
+  - name: final-cta
+    label: Final call to action
+    type: file
+    path: src/data/content/final-cta.json
+    format: json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: body, label: Text, type: text }

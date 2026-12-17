@@ -1,0 +1,34 @@
+{
+  "services": [
+    {
+      "icon": "video",
+      "title": "Professional shorts",
+      "body": "Captioned vertical clips of your best moments, each under about a minute.",
+      "detail": "Facebook Reels, Instagram Reels, YouTube Shorts"
+    },
+    {
+      "icon": "layers",
+      "title": "Carousels",
+      "body": "Swipeable slides that teach one idea, written in your own first person.",
+      "detail": "Instagram, Facebook, LinkedIn"
+    },
+    {
+      "icon": "message",
+      "title": "X posts",
+      "body": "Threads, short standalone posts, quote graphics and clips. Links go in a reply, so the main post keeps its reach.",
+      "detail": "X (Twitter)"
+    },
+    {
+      "icon": "briefcase",
+      "title": "LinkedIn posts",
+      "body": "Thoughtful written posts built from what you said, for the people who do business with you.",
+      "detail": "LinkedIn"
+    },
+    {
+      "icon": "file",
+      "title": "Blog posts",
+      "body": "Full articles from your video, so your website keeps growing and gets found in search.",
+      "detail": "For clients with a website"
+    }
+  ]
+}

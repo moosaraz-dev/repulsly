@@ -1,0 +1,29 @@
+{
+  "audiences": [
+    {
+      "icon": "church",
+      "title": "Pastors and ministry leaders",
+      "body": "Your sermon reaches the room on Sunday. Short clips carry it to people through the week."
+    },
+    {
+      "icon": "home",
+      "title": "Real estate agents",
+      "body": "Turn one market update or property tour into a week of posts that keep you top of mind."
+    },
+    {
+      "icon": "compass",
+      "title": "Coaches",
+      "body": "Your sessions and talks are full of advice. We turn it into posts people save and share."
+    },
+    {
+      "icon": "mic",
+      "title": "Creators",
+      "body": "Keep making long-form. We handle the clips and posts that bring new viewers back to it."
+    },
+    {
+      "icon": "store",
+      "title": "Small business owners",
+      "body": "Explain what you do once on camera, and let that video work for you on every platform."
+    }
+  ]
+}

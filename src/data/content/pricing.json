@@ -1,0 +1,101 @@
+{
+  "title": "Simple monthly plans",
+  "subhead": "Pick the amount of content you want each month. Every plan starts with a free sample.",
+  "blogNote": "Blog posts are included for clients who have a website.",
+  "perVideoNote": "To keep every piece strong, we take only so much from a single video. Larger plans use more than one video a month.",
+  "plans": [
+    {
+      "name": "Starter",
+      "price": 100,
+      "blurb": "A steady presence on the platforms that matter most.",
+      "items": [
+        {
+          "label": "Shorts (FB, IG, YouTube)",
+          "value": 3
+        },
+        {
+          "label": "Carousels",
+          "value": 1
+        },
+        {
+          "label": "X posts",
+          "value": 4
+        },
+        {
+          "label": "LinkedIn posts",
+          "value": 2
+        },
+        {
+          "label": "Blog posts",
+          "value": 0
+        }
+      ],
+      "perVideo": {
+        "shorts": 2,
+        "carousels": 1
+      }
+    },
+    {
+      "name": "Growth",
+      "price": 150,
+      "blurb": "Show up several times a week, everywhere.",
+      "items": [
+        {
+          "label": "Shorts (FB, IG, YouTube)",
+          "value": 6
+        },
+        {
+          "label": "Carousels",
+          "value": 2
+        },
+        {
+          "label": "X posts",
+          "value": 8
+        },
+        {
+          "label": "LinkedIn posts",
+          "value": 4
+        },
+        {
+          "label": "Blog posts",
+          "value": 1
+        }
+      ],
+      "perVideo": {
+        "shorts": 3,
+        "carousels": 1
+      }
+    },
+    {
+      "name": "Full",
+      "price": 250,
+      "blurb": "Your message on every feed, nearly every day.",
+      "items": [
+        {
+          "label": "Shorts (FB, IG, YouTube)",
+          "value": 12
+        },
+        {
+          "label": "Carousels",
+          "value": 4
+        },
+        {
+          "label": "X posts",
+          "value": 16
+        },
+        {
+          "label": "LinkedIn posts",
+          "value": 8
+        },
+        {
+          "label": "Blog posts",
+          "value": 2
+        }
+      ],
+      "perVideo": {
+        "shorts": 4,
+        "carousels": 2
+      }
+    }
+  ]
+}

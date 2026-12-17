@@ -56,5 +56,10 @@ as FAQ entries once they're decided.
 
 ## Deploying
 
-Run `npm run build` and upload the contents of `dist/` to the web host, or
-connect this repo to a host that builds Astro sites automatically.
+The site is hosted on GitHub Pages. Every push to `main`, including saves in
+the CMS, runs `.github/workflows/deploy.yml`, which builds the site and
+publishes it to https://repulsly.com within a minute or two. Progress shows
+under the repo's **Actions** tab.
+
+The custom domain is set in `public/CNAME` and in the repo's
+**Settings > Pages**. DNS for repulsly.com is managed at Namecheap.

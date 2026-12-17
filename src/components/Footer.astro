@@ -1,0 +1,72 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <div class="brand">
+      <Logo />
+      <p>One long video, turned into a month of content.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+        <li><a href={`mailto:${site.contactEmail}`}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>&copy; {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .brand p {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-foreground);
+  }
+  .legal {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+</style>

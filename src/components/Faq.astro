@@ -1,0 +1,66 @@
+---
+import { faqs } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="faq" class="section section-alt" aria-labelledby="faq-title">
+  <div class="container-narrow">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions, answered plainly.</h2>
+    </div>
+    <div class="list" data-reveal>
+      {faqs.map((f) => (
+        <details>
+          <summary>
+            <span>{f.q}</span>
+            <span class="toggle" aria-hidden="true"><Icon name="plus" size={20} /></span>
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+  details {
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding-block: var(--space-5);
+    font-weight: 600;
+    font-size: var(--text-base);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--color-accent-hover);
+  }
+  .toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--color-accent);
+    transition: transform var(--dur) var(--ease);
+  }
+  details[open] .toggle {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding-bottom: var(--space-5);
+    padding-right: var(--space-7);
+    color: var(--color-muted-foreground);
+  }
+</style>

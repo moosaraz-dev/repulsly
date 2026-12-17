@@ -1,0 +1,111 @@
+---
+import { nav, mailto } from '../data/site';
+import Logo from './Logo.astro';
+---
+
+<header class="header" data-header>
+  <div class="container inner">
+    <a href="/" class="brand" aria-label="Repulsly home">
+      <Logo />
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-primary cta" href={mailto()}>
+      <span class="long">Get a free sample</span>
+      <span class="short">Free sample</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(250 247 242 / 0.85);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .header.scrolled {
+    border-bottom-color: var(--color-border);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 4.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  nav {
+    margin-left: auto;
+  }
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--dur) var(--ease);
+  }
+  nav a:hover {
+    color: var(--color-foreground);
+  }
+  .cta {
+    min-height: 44px;
+    padding-inline: 1.125rem;
+  }
+  .short {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+    }
+    .cta {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 380px) {
+    .long {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
+  }
+</style>

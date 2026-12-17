@@ -1,0 +1,56 @@
+---
+import { finalCta, cta, mailto, site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="section" aria-labelledby="final-title">
+  <div class="container">
+    <div class="panel" data-reveal>
+      <h2 id="final-title">{finalCta.title}</h2>
+      <p>{finalCta.body}</p>
+      <a class="btn btn-primary btn-lg" href={mailto()}>
+        {cta.label}
+        <Icon name="arrow" />
+      </a>
+      <p class="alt">
+        Or email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: clamp(3rem, 2rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgb(194 65 12 / 0.22), transparent 55%),
+      var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  p {
+    max-width: 32rem;
+    margin: var(--space-4) auto var(--space-6);
+    color: var(--color-ink-muted);
+    font-size: var(--text-lg);
+  }
+  .panel :global(:focus-visible) {
+    outline-color: #fff;
+  }
+  .alt {
+    margin: var(--space-5) auto 0;
+    font-size: var(--text-sm);
+  }
+  .alt a {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+</style>

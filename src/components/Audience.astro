@@ -1,0 +1,55 @@
+---
+import { audiences } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="section" aria-labelledby="audience-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Who it's for</span>
+      <h2 id="audience-title">For people who already have something worth saying.</h2>
+    </div>
+    <ul class="list">
+      {audiences.map((a, i) => (
+        <li data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
+          <span class="icon"><Icon name={a.icon} /></span>
+          <div>
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .icon {
+    color: var(--color-accent);
+    padding-top: 2px;
+  }
+  p {
+    margin-top: var(--space-1);
+    color: var(--color-muted-foreground);
+  }
+  @media (max-width: 760px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

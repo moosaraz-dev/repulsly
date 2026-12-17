@@ -1,3 +1,48 @@
 # Repulsly
 
-Agency website.
+Landing page for [repulsly.com](https://repulsly.com). Built with Astro and
+plain CSS, and output as static files that run on any host.
+
+## Run it
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve the built site
+```
+
+## Editing the page
+
+- **All words, prices and FAQs:** `src/data/site.ts`
+- **Colors, fonts and spacing:** `src/styles/global.css`, under `:root`
+- **Sections:** `src/components/`, in page order in `src/pages/index.astro`
+
+## Adding real samples
+
+1. Put the files in `public/samples/`. Use `.mp4` for shorts and `.webp` for carousel slides.
+2. Add an entry for each to `samples` in `src/data/site.ts`.
+
+Until a sample is added, the "See it in action" section shows empty frames
+and asks the visitor for their own video. Add only real work made from real
+videos.
+
+## Still to confirm
+
+Search `src/data/site.ts` for `CONFIRM`:
+
+- Whether we publish directly or hand over a scheduled content calendar
+- Turnaround time
+- Whether clients approve posts before they go live
+- Cancellation terms and any minimum term
+- Price for an extra video beyond the plan
+- Contact method (the page currently uses `hello@repulsly.com`)
+- Final package names and numbers
+
+Answers about turnaround, approval, cancellation and extra videos can go in
+as FAQ entries once they're decided.
+
+## Deploying
+
+Run `npm run build` and upload the contents of `dist/` to the web host, or
+connect this repo to a host that builds Astro sites automatically.

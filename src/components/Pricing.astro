@@ -1,0 +1,178 @@
+---
+import { plans, pricingCopy, cta, mailto } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="pricing" class="section section-alt" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Packages and pricing</span>
+      <h2 id="pricing-title">{pricingCopy.title}</h2>
+      <p>{pricingCopy.subhead}</p>
+    </div>
+
+    <ul class="plans">
+      {plans.map((plan, i) => (
+        <li class="plan" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <h3>{plan.name}</h3>
+          <p class="blurb">{plan.blurb}</p>
+          <p class="price">
+            <span class="amount">${plan.price}</span>
+            <span class="per">/ month</span>
+          </p>
+          <a
+            class="btn btn-secondary choose"
+            href={mailto(`${plan.name} plan: free sample`)}
+            aria-label={`${cta.label}, ${plan.name} plan`}
+          >
+            Start with a free sample
+          </a>
+          <p class="total">
+            <strong>{plan.total}</strong> pieces of content a month
+          </p>
+          <ul class="items">
+            {plan.items.map((item) => (
+              <li class:list={{ off: item.value === 0 }}>
+                <Icon name={item.value === 0 ? 'minus' : 'check'} size={18} />
+                <span class="item-label">
+                  {item.label}
+                  {item.label.startsWith('Blog') && item.value > 0 && <sup>*</sup>}
+                </span>
+                <span class="item-value">{item.value === 0 ? <span class="sr-only">None</span> : item.value}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="per-video">
+            Up to {plan.perVideo.shorts} shorts and {plan.perVideo.carousels}{' '}
+            {plan.perVideo.carousels === 1 ? 'carousel' : 'carousels'} from any one video
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="notes" data-reveal>
+      <p><sup>*</sup> {pricingCopy.blogNote}</p>
+      <p>{pricingCopy.perVideoNote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+  .blurb {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+    min-height: 3em;
+  }
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  .amount {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .per {
+    color: var(--color-muted-foreground);
+    font-size: var(--text-sm);
+  }
+  .choose {
+    margin-top: var(--space-5);
+    width: 100%;
+  }
+  .choose:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .total {
+    margin-top: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+  }
+  .total strong {
+    color: var(--color-foreground);
+    font-size: var(--text-base);
+  }
+  .items {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .items li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .items :global(svg) {
+    color: var(--color-accent);
+  }
+  .items .off {
+    color: var(--color-muted-foreground);
+  }
+  .items .off :global(svg) {
+    color: var(--color-border-strong);
+  }
+  .item-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .per-video {
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  .notes {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 44rem;
+    margin: var(--space-6) auto 0;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  @media (max-width: 900px) {
+    .plans {
+      grid-template-columns: 1fr;
+      max-width: 28rem;
+      margin-inline: auto;
+    }
+    .blurb {
+      min-height: 0;
+    }
+  }
+</style>

@@ -60,7 +60,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <script>
       // Engine motion: pause SMIL + CSS animation when off screen or when the
       // visitor prefers reduced motion (then it stays on its first frame).
-      const engines = document.querySelectorAll<SVGSVGElement>('[data-engine-flow], [data-engine-eye], [data-problem-flow], [data-control-flow], [data-step-anim]');
+      const engines = document.querySelectorAll<SVGSVGElement>('[data-engine-flow], [data-engine-eye], [data-problem-flow], [data-control-flow], [data-step-anim], [data-service-anim]');
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const setPaused = (svg: SVGSVGElement, paused: boolean) => {
         if (paused) svg.pauseAnimations();

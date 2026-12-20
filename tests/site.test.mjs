@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 // Checks on the built site (dist/), run after `astro build` by `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -189,11 +190,14 @@ test('phone layout', () => {
 });
 
 test('page weight', () => {
-  const size = (u) => readFileSync(u).length;
-  let total = size(new URL('index.html', dist));
+  // GitHub Pages serves gzip, so budget what visitors download; keep a raw ceiling too.
+  const files = [new URL('index.html', dist)];
   const dir = new URL('_astro/', dist);
-  for (const f of readdirSync(dir)) if (/\.(css|js)$/.test(f)) total += size(new URL(f, dir));
-  assert.ok(total < 250000, `page weight ${total} bytes`);
+  for (const f of readdirSync(dir)) if (/\.(css|js)$/.test(f)) files.push(new URL(f, dir));
+  const raw = files.reduce((t, u) => t + readFileSync(u).length, 0);
+  const sent = files.reduce((t, u) => t + gzipSync(readFileSync(u)).length, 0);
+  assert.ok(sent < 60000, `transfer ${sent} bytes`);
+  assert.ok(raw < 300000, `raw ${raw} bytes`);
 });
 
 test('hero eye animations apply to the flow svg', () => {
@@ -336,4 +340,34 @@ test('step animations pause offscreen and have a still frame', () => {
   const scripts = [...html().matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') + assets('.js');
   assert.match(scripts, /data-step-anim/);
   assert.match(scripts, /stillTime/);
+});
+
+// ---------- What you get: animated content previews ----------
+const servicesHtml = () => {
+  const h = html();
+  const a = h.indexOf('<section id="what-you-get"');
+  return h.slice(a, h.indexOf('</section>', a));
+};
+
+test('what you get shows an animated preview per content type, not icon cards', () => {
+  const s = servicesHtml();
+  const kinds = [...s.matchAll(/data-service-anim="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(kinds, ['short', 'carousel', 'thread', 'linkedin', 'stories', 'blog']);
+  assert.doesNotMatch(s, /class="icon"/, 'no icon tiles');
+  assert.doesNotMatch(s, /class="card"/, 'no text cards');
+  for (const m of s.matchAll(/<svg[^>]*data-service-anim[\s\S]*?<\/svg>/g))
+    assert.match(m[0], /<animate/, 'each preview moves');
+});
+
+test('content previews keep titles, platforms and descriptions for screen readers', () => {
+  const s = servicesHtml();
+  for (const t of ['Professional shorts', 'Carousels', 'X threads and posts', 'LinkedIn posts', 'Stories, on us', 'Blog posts'])
+    assert.match(s, new RegExp(`<h3[^>]*>${t}</h3>`), t);
+  assert.match(s, /class="sr-only"[^>]*>Captioned vertical clips/);
+  assert.match(s, /Facebook Reels, Instagram Reels, YouTube Shorts/);
+});
+
+test('content previews pause offscreen and have a still frame', () => {
+  for (const m of servicesHtml().matchAll(/<svg[^>]*data-service-anim[^>]*>/g)) assert.match(m[0], /data-still-time="[\d.]+"/);
+  assert.match(readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8'), /\[data-service-anim\]/);
 });

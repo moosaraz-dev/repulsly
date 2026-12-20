@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
 
     <ul class="plans">
       {plans.map((plan, i) => (
-        <li class="plan" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+        <li class:list={["plan", { featured: plan.name === "Growth" }]} data-reveal style={`--reveal-delay:${i * 80}ms`}>
           <h3>{plan.name}</h3>
           <p class="blurb">{plan.blurb}</p>
           <p class="price">
@@ -75,10 +75,15 @@ import Icon from './Icon.astro';
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
   }
+  .featured {
+    border-color: rgb(165 180 252 / 0.55);
+    box-shadow:
+      0 0 0 1px rgb(165 180 252 / 0.18),
+      0 18px 60px -24px rgb(165 180 252 / 0.45);
+  }
   h3 {
-    font-family: var(--font-heading);
     font-size: var(--text-xl);
-    font-weight: 500;
+    font-weight: 600;
   }
   .blurb {
     margin-top: var(--space-2);
@@ -93,8 +98,8 @@ import Icon from './Icon.astro';
     margin-top: var(--space-5);
   }
   .amount {
-    font-family: var(--font-heading);
     font-size: 3rem;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
     font-variant-numeric: lining-nums tabular-nums;

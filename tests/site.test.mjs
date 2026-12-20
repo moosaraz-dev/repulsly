@@ -101,3 +101,53 @@ test('pipeline uses json copy', () => {
 test('pipeline labels', () => {
   for (const l of ['INPUT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`>${l}<`));
 });
+
+// ---------- Sections (Task 6) ----------
+const contentDir = new URL('../src/data/content/', import.meta.url);
+const SKIP_KEYS = new Set(['url', 'href', 'icon', 'src', 'poster', 'kind']);
+const strings = (v, path = []) => {
+  if (typeof v === 'string') return [[path.join('.'), v]];
+  if (Array.isArray(v)) return v.flatMap((x, i) => strings(x, [...path, i]));
+  if (v && typeof v === 'object')
+    return Object.entries(v)
+      .filter(([k]) => !SKIP_KEYS.has(k))
+      .filter(([k]) => !(path.at(-1) === 'cta' && (k === 'subject' || k === 'body')))
+      .flatMap(([k, x]) => strings(x, [...path, k]));
+  return [];
+};
+const decodeAll = (s) =>
+  decode(s)
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+
+test('all written content is on the page', () => {
+  const h = decodeAll(html());
+  const samplesOn = JSON.parse(readFileSync(new URL('samples.json', contentDir), 'utf8')).samples.length > 0;
+  const missing = [];
+  for (const f of readdirSync(contentDir).filter((f) => f.endsWith('.json'))) {
+    if (f === 'samples.json' && !samplesOn) continue; // section hides itself until real samples exist
+    const data = JSON.parse(readFileSync(new URL(f, contentDir), 'utf8'));
+    for (const [p, s] of strings(data)) if (!h.includes(s)) missing.push(`${f}:${p}`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('final CTA shows a still eye', () => {
+  const h = html();
+  const i = h.indexOf('aria-labelledby="final-title"');
+  assert.ok(i > 0, 'final CTA section');
+  const section = h.slice(i, h.indexOf('</section>', i));
+  assert.match(section, /data-engine-eye/);
+  assert.match(section, /id="ib-cta-eye"/);
+  assert.doesNotMatch(section, /<animate/);
+});
+
+test('growth plan highlighted', () => {
+  const cards = [...html().matchAll(/<li class="([^"]*\bplan\b[^"]*)"[\s\S]*?<h3[^>]*>([^<]+)<\/h3>/g)];
+  const growth = cards.find((m) => m[2].trim() === 'Growth');
+  assert.ok(growth, 'growth card');
+  assert.match(growth[1], /\bfeatured\b/);
+  for (const m of cards) if (m[2].trim() !== 'Growth') assert.doesNotMatch(m[1], /\bfeatured\b/);
+});

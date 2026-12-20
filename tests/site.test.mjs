@@ -387,15 +387,34 @@ test('what you get ends with the free sample call to action', () => {
   assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });
 
-// ---------- Custom work: the quote button stays in view ----------
-test('custom work keeps the quote button beside the services, before the list', () => {
+// ---------- Custom work: three tiles, each with its own quote button ----------
+const customHtml = () => {
   const h = html();
   const a = h.indexOf('<section id="other-services"');
-  const s = h.slice(a, h.indexOf('</section>', a));
-  const aside = s.match(/<div class="intro[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<div class="groups/);
-  assert.ok(aside, 'intro column before the groups');
-  assert.match(aside[1], /<a class="btn btn-primary[^"]*" href="mailto:[^"]*subject=Quote%20request/);
-  assert.match(css().replace(/\s+/g, ''), /\.intro[^{]*\{[^}]*position:sticky/);
+  return h.slice(a, h.indexOf('</section>', a));
+};
+
+test('custom work is three animated tiles, each with a quote button for its group', () => {
+  const s = customHtml();
+  const tiles = s.split('<li class="tile"').slice(1);
+  assert.equal(tiles.length, 3);
+  const kinds = [];
+  for (const t of tiles) {
+    const title = t.match(/<h3[^>]*>([^<]+)<\/h3>/)[1];
+    kinds.push(t.match(/data-custom-anim="([a-z]+)"/)[1]);
+    assert.match(t, /<svg[^>]*data-custom-anim[\s\S]*?<animate/, `${title} moves`);
+    assert.match(t, /data-still-time="[\d.]+"/);
+    const subject = encodeURIComponent(`Quote request: ${title}`);
+    assert.ok(t.includes(`subject=${subject}`), `${title} quote button`);
+  }
+  assert.deepEqual(kinds, ['grow', 'publish', 'more']);
+});
+
+test('custom work tiles list service names and keep descriptions for screen readers', () => {
+  const s = customHtml();
+  assert.match(s, /Lead magnets · Newsletters · Email sequences · Website design/);
+  assert.match(s, /class="sr-only"[^>]*>[\s\S]*Workbooks, checklists and guides/);
+  assert.match(readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8'), /\[data-custom-anim\]/);
 });
 
 // ---------- Pricing: the price is the button ----------

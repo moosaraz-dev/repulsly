@@ -1,0 +1,129 @@
+---
+// Small looping animation on each custom work tile.
+// grow: spectrum dots flow into an envelope, a subscriber chart rises
+// publish: a book's pages turn above an audiobook waveform
+// more: a podcast waveform feeds a thumbnail whose performance line draws up
+interface Props {
+  kind: 'grow' | 'publish' | 'more';
+}
+const { kind } = Astro.props;
+const D = '6s';
+const id = `ca-${kind}`;
+const k = (n: number) => +n.toFixed(3);
+
+// Frame shown (and frozen) for visitors who prefer reduced motion.
+const still = { grow: 4.5, publish: 2, more: 4.5 }[kind];
+
+const SPEC = ['#0A66C2', '#7C3AED', '#DD2A7B', '#F77737', '#FF0000'];
+const DIM = '#3a3d46';
+
+// grow: dots travel from the left into the envelope, bars rise in turn
+const dots = [0, 1, 2, 3, 4].map((i) => ({ y: 30 + i * 15, c: SPEC[i], b: k(i * 0.12) }));
+const bars = [14, 22, 30, 42].map((h, i) => ({ x: 176 + i * 12, h, t: k(0.15 + i * 0.15) }));
+
+// publish / more: waveform bars
+const wave = (n: number, x0: number, step: number) =>
+  Array.from({ length: n }, (_, i) => ({
+    x: x0 + i * step,
+    lo: 3 + ((i * 7) % 5),
+    hi: 8 + ((i * 11) % 13),
+    c: SPEC[Math.floor((i / n) * SPEC.length)],
+    d: `${(1.1 + (i % 4) * 0.25).toFixed(2)}s`,
+  }));
+const pubWave = wave(18, 84, 4.4);
+const podWave = wave(9, 30, 5);
+---
+
+<svg class="custom-anim" viewBox="0 0 240 120" role="img" aria-hidden="true" data-custom-anim={kind} data-still-time={still}>
+  <defs>
+    <linearGradient id={`${id}-spec`} x1="0" x2="1">
+      {SPEC.map((c, i) => <stop offset={i / (SPEC.length - 1)} stop-color={c} />)}
+    </linearGradient>
+  </defs>
+
+  {kind === 'grow' && (
+    <g>
+      {dots.map((d) => (
+        <circle r="3" fill={d.c} cx="24" cy={d.y} opacity="0">
+          <animate attributeName="cx" values="24;24;104;104" keyTimes={`0;${d.b};${k(d.b + 0.22)};1`} dur={D} repeatCount="indefinite" />
+          <animate attributeName="cy" values={`${d.y};${d.y};60;60`} keyTimes={`0;${d.b};${k(d.b + 0.22)};1`} dur={D} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes={`0;${d.b};${k(d.b + 0.03)};${k(d.b + 0.18)};${k(d.b + 0.22)};1`} dur={D} repeatCount="indefinite" />
+        </circle>
+      ))}
+      <rect x="100" y="44" width="44" height="32" rx="5" fill="#1a1c21" stroke={DIM} />
+      <path d="M101 46 L122 62 L143 46" fill="none" stroke={`url(#${id}-spec)`} stroke-width="1.5" />
+      <line x1="150" y1="60" x2="166" y2="60" stroke={DIM} stroke-dasharray="2 3" />
+      <line x1="170" y1="96" x2="226" y2="96" stroke={DIM} />
+      {bars.map((b) => (
+        <rect x={b.x} y="96" width="8" height="0" rx="2" fill={`url(#${id}-spec)`}>
+          <animate attributeName="height" values={`0;0;${b.h};${b.h};0`} keyTimes={`0;${b.t};${k(b.t + 0.1)};.94;1`} dur={D} repeatCount="indefinite" />
+          <animate attributeName="y" values={`96;96;${96 - b.h};${96 - b.h};96`} keyTimes={`0;${b.t};${k(b.t + 0.1)};.94;1`} dur={D} repeatCount="indefinite" />
+        </rect>
+      ))}
+    </g>
+  )}
+
+  {kind === 'publish' && (
+    <g>
+      <rect x="84" y="14" width="36" height="50" rx="2" fill="#1a1c21" stroke={DIM} />
+      <rect x="120" y="14" width="36" height="50" rx="2" fill="#1a1c21" stroke={DIM} />
+      {[24, 32, 40, 48].map((y) => (
+        <>
+          <rect x="90" y={y} width="24" height="3" rx="1.5" fill="#4a4d57" />
+          <rect x="126" y={y} width={y === 48 ? 14 : 24} height="3" rx="1.5" fill="#4a4d57" />
+        </>
+      ))}
+      <g transform="translate(120 0)">
+        <rect x="0" y="14" width="36" height="50" rx="2" fill="#24262c" stroke={`url(#${id}-spec)`} stroke-opacity=".8">
+          <animate attributeName="width" values="36;36;0;0;36" keyTimes="0;.3;.45;.95;1" dur={D} repeatCount="indefinite" />
+        </rect>
+      </g>
+      <g transform="translate(120 0) scale(-1 1)">
+        <rect x="0" y="14" width="0" height="50" rx="2" fill="#24262c" stroke={`url(#${id}-spec)`} stroke-opacity=".8">
+          <animate attributeName="width" values="0;0;36;36;0" keyTimes="0;.45;.6;.95;1" dur={D} repeatCount="indefinite" />
+        </rect>
+      </g>
+      <line x1="120" y1="14" x2="120" y2="64" stroke={DIM} />
+      {pubWave.map((w) => (
+        <rect x={w.x} y={96 - w.lo / 2} width="2.4" height={w.lo} rx="1.2" fill={w.c} opacity=".85">
+          <animate attributeName="height" values={`${w.lo};${w.hi};${w.lo}`} dur={w.d} repeatCount="indefinite" />
+          <animate attributeName="y" values={`${96 - w.lo / 2};${96 - w.hi / 2};${96 - w.lo / 2}`} dur={w.d} repeatCount="indefinite" />
+        </rect>
+      ))}
+    </g>
+  )}
+
+  {kind === 'more' && (
+    <g>
+      <rect x="22" y="36" width="56" height="48" rx="8" fill="#1a1c21" stroke={DIM} />
+      {podWave.map((w) => (
+        <rect x={w.x} y={60 - w.lo / 2} width="2.6" height={w.lo} rx="1.3" fill={w.c}>
+          <animate attributeName="height" values={`${w.lo};${w.hi};${w.lo}`} dur={w.d} repeatCount="indefinite" />
+          <animate attributeName="y" values={`${60 - w.lo / 2};${60 - w.hi / 2};${60 - w.lo / 2}`} dur={w.d} repeatCount="indefinite" />
+        </rect>
+      ))}
+      <line x1="82" y1="60" x2="128" y2="60" stroke={DIM} stroke-dasharray="2 3" />
+      <circle r="2.5" cy="60" fill="#ffffff">
+        <animate attributeName="cx" values="82;128;128" keyTimes="0;.2;1" dur={D} repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.2;.22;1" dur={D} repeatCount="indefinite" />
+      </circle>
+      <rect x="132" y="22" width="88" height="76" rx="6" fill="#1a1c21" stroke={DIM} />
+      <rect x="140" y="30" width="44" height="4" rx="2" fill="#c9ccd6" opacity=".7" />
+      <line x1="140" y1="88" x2="212" y2="88" stroke={DIM} />
+      <polyline points="140,84 156,78 170,80 184,66 198,62 212,44" fill="none" stroke={`url(#${id}-spec)`} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="90">
+        <animate attributeName="stroke-dashoffset" values="90;90;0;0;90" keyTimes="0;.24;.6;.94;1" dur={D} repeatCount="indefinite" />
+      </polyline>
+      <circle cx="212" cy="44" r="3" fill="#ffffff" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.64;.94;1" dur={D} repeatCount="indefinite" />
+      </circle>
+    </g>
+  )}
+</svg>
+
+<style is:global>
+  .custom-anim {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

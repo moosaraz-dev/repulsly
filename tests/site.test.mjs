@@ -277,3 +277,21 @@ test('problem orbit carries the eye spectrum', () => {
   assert.ok(segs.includes('#0a66c2') || segs.includes('#1877f2'), 'starts in the spectrum blues');
   assert.match(f, /class="orbit-flow"/, 'a light flows around the ring');
 });
+
+test('control section shows an animated weekly review calendar', () => {
+  const h = html();
+  const i = h.indexOf('<section id="control"');
+  const s = h.slice(i, h.indexOf('</section>', i));
+  assert.match(s, /<svg[^>]*data-control-flow/);
+  for (const d of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) assert.match(s, new RegExp(`>${d}<`), d);
+  assert.ok((s.match(/class="slot"/g)?.length ?? 0) >= 8, 'a week of scheduled pieces');
+  assert.match(s, /id="cc-spectrum"/, 'scan uses the eye spectrum');
+  assert.match(s, /<animate[^>]*attributeName="x"/, 'the review scan moves');
+  assert.match(s, />Edit</);
+  assert.doesNotMatch(s, /class="review"/, 'old static card removed');
+});
+
+test('offscreen pause covers every animated svg', () => {
+  const scripts = [...html().matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') + assets('.js');
+  for (const a of ['data-engine-flow', 'data-engine-eye', 'data-problem-flow', 'data-control-flow']) assert.match(scripts, new RegExp(a), a);
+});

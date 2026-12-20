@@ -1,0 +1,51 @@
+---
+import { renderEye } from '../lib/eye';
+
+interface Props {
+  id: string;
+  size?: number;
+  animated?: boolean;
+  fibers?: number;
+  class?: string;
+}
+
+const { id, size = 320, animated = true, fibers = 140, class: className } = Astro.props;
+// Leave room for the mist around the iris.
+const r = size * 0.3;
+const svg = renderEye({ id, cx: size / 2, cy: size / 2, r, fibers, animated });
+---
+
+<svg
+  class:list={['engine-eye', className]}
+  viewBox={`0 0 ${size} ${size}`}
+  data-engine-eye
+  role="img"
+  aria-label="Repulsly engine"
+  set:html={svg}
+/>
+
+<style is:global>
+  @keyframes eye-spin { to { transform: rotate(360deg); } }
+  @keyframes eye-breathe {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.05); }
+  }
+  @keyframes eye-vein { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -70; } }
+  @keyframes eye-flex {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.035); animation-timing-function: linear; }
+    42% { transform: scale(1.035); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+    80%, 100% { transform: scale(1); }
+  }
+  [data-engine-eye] { display: block; width: 100%; height: auto; overflow: visible; }
+  [data-engine-eye] .vein { animation: eye-vein linear infinite; }
+  [data-engine-eye] .breathe { animation: eye-breathe 5s ease-in-out infinite; }
+  [data-engine-eye] .iris-turn { animation: eye-spin 90s linear infinite; }
+  [data-engine-eye] .iris-flex { animation: eye-flex 5s infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-engine-eye] .vein,
+    [data-engine-eye] .breathe,
+    [data-engine-eye] .iris-turn,
+    [data-engine-eye] .iris-flex { animation: none; }
+  }
+</style>

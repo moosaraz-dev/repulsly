@@ -90,7 +90,7 @@ Eye colourway: full social spectrum vs cool. **Owner chose full social spectrum,
    **Calmer hero styling:** eyebrow in muted grey monospace, light pill button, headline second line soft indigo.
    No YouTube logo or red play-button mark (trademarked); the look comes from the layout and red progress bar.
 7. **Hero copy:**
-   - Eyebrow: "Intelligent content repurposing"
+   - Eyebrow: "Stop being your own social media manager" (changed by owner after build; was "Intelligent content repurposing")
    - Headline (unchanged): "One video in. A month of content out." (second line in soft indigo)
    - Subhead: "Our repurposing engine turns one long video into shorts, carousels and posts shaped for each platform, so your content finds the right audience and your channels grow."
    - Note and button text unchanged.

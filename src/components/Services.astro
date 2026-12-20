@@ -139,12 +139,21 @@ const kindFor = {
       padding: var(--space-5);
     }
   }
+  /* Phones: two previews across, smaller captions. */
   @media (max-width: 560px) {
     .previews {
-      grid-template-columns: 1fr;
+      gap: var(--space-6) var(--space-3);
     }
     .stage {
-      max-width: 22rem;
+      padding: var(--space-2);
+    }
+    h3 {
+      margin-top: var(--space-3);
+      font-size: var(--text-base);
+    }
+    .detail {
+      font-size: 0.6875rem;
+      letter-spacing: 0;
     }
   }
 </style>

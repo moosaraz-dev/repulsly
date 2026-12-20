@@ -46,8 +46,15 @@ test('primary button is light pill', () => {
 const heroJson = JSON.parse(readFileSync(new URL('../src/data/content/hero.json', import.meta.url), 'utf8'));
 const flowSvg = () => {
   const h = html();
-  const start = h.lastIndexOf('<svg', h.indexOf('data-engine-flow'));
+  const start = h.lastIndexOf('<svg', h.indexOf('data-layout="h"'));
   assert.ok(start >= 0, 'engine flow svg found');
+  const v = h.lastIndexOf('<svg', h.indexOf('data-layout="v"'));
+  return h.slice(start, v > start ? v : h.indexOf('</section>', start));
+};
+const flowSvgV = () => {
+  const h = html();
+  const start = h.lastIndexOf('<svg', h.indexOf('data-layout="v"'));
+  assert.ok(start >= 0, 'vertical engine flow svg found');
   return h.slice(start, h.indexOf('</section>', start));
 };
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -178,13 +185,19 @@ test('offscreen pause hook', () => {
   assert.match(scripts, /data-engine-flow/);
 });
 
-test('phone layout', () => {
+test('phone shows a vertical flow, wider screens the horizontal one', () => {
   // Astro's CSS minifier may rewrite `max-width: 720px` as `width<=720px`.
   const c = css().replace(/\s+/g, '');
   const block = mediaBlocks(c, 'max-width:720px') + mediaBlocks(c, 'width<=720px');
-  assert.match(block, /\.hairline[^{]*\{[^}]*display:none/);
-  assert.match(block, /\.plat-row[^{]*\{[^}]*display:flex/);
-  assert.equal(html().match(/class="plat plat-chip"/g)?.length, 6);
+  assert.match(block, /\.flow-h[^{]*\{[^}]*display:none/);
+  assert.match(block, /\.flow-v[^{]*\{[^}]*display:block/);
+  assert.match(c.replace(block, ''), /\.flow-v[^{]*\{[^}]*display:none/, 'vertical hidden by default');
+  const v = flowSvgV();
+  assert.match(v.slice(0, v.indexOf('>')), /viewBox="0 0 300 405"/);
+  assert.equal(v.match(/class="plat" tabindex="0"/g)?.length, 6, 'logos inside the vertical flow');
+  assert.match(v, /class="fib"/);
+  assert.match(v, /aria-label="Repulsly engine"/);
+  assert.doesNotMatch(html(), /plat-chip|flow-crop/, 'no separate icon row or crop');
 });
 
 test('page weight', () => {
@@ -210,11 +223,6 @@ test('hero eye styles do not depend on the CTA eye', () => {
   assert.match(src('EngineFlow.astro'), /import '\.\.\/styles\/eye\.css'/);
   assert.match(src('EngineEye.astro'), /import '\.\.\/styles\/eye\.css'/);
   assert.doesNotMatch(src('EngineEye.astro'), /@keyframes/);
-});
-
-test('phone logo row keeps list semantics', () => {
-  assert.doesNotMatch(html(), /<li[^>]*role="img"/);
-  assert.equal(html().match(/role="listitem"/g)?.length, 6);
 });
 
 test('eye names the Repulsly engine on hover and focus', () => {
@@ -421,4 +429,19 @@ test('each plan button holds its price, no free sample button per card', () => {
     assert.ok(btn, `${name} button`);
     assert.match(btn[1], new RegExp(`\\$${price}`), `${name} price in button`);
   }
+});
+
+// ---------- Phone layout across sections ----------
+test('phone layout: tighter spacing, swipeable cards, two-column previews', () => {
+  const c = css().replace(/\s+/g, '');
+  const phone = mediaBlocks(c, 'max-width:720px') + mediaBlocks(c, 'width<=720px');
+  assert.match(phone, /--section-y:3\.5rem/, 'tighter section spacing');
+  assert.match(phone, /\.calendar[^{]*\{[^}]*overflow-x:auto/, 'calendar swipes instead of shrinking');
+  assert.match(phone, /\.control-flow[^{]*\{[^}]*min-width:520px/);
+  for (const list of ['plans', 'groups']) {
+    assert.match(phone, new RegExp(`\\.${list}[^{]*\\{[^}]*scroll-snap-type:xmandatory`), `${list} swipe`);
+    assert.match(phone, new RegExp(`\\.${list}[^{]*\\{[^}]*overflow-x:auto`), `${list} scroll`);
+  }
+  assert.doesNotMatch(c, /\.previews[^{]*\{grid-template-columns:1fr\}/, 'previews stay two across');
+  assert.doesNotMatch(c, /\.inner[^{]*\{grid-template-columns:1fr\}/, 'footer links stay two across');
 });

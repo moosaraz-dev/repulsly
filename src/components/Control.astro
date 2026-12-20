@@ -39,4 +39,16 @@ import ControlCalendar from './ControlCalendar.astro';
       grid-template-columns: 1fr;
     }
   }
+  /* Phones: keep the calendar readable and let it swipe sideways. */
+  @media (max-width: 720px) {
+    .calendar {
+      overflow-x: auto;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+    .calendar :global(.control-flow) {
+      min-width: 520px;
+    }
+  }
 </style>

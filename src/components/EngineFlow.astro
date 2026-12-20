@@ -7,13 +7,30 @@ import '../styles/eye.css';
 import { platforms } from '../data/platforms';
 import PlatformLogo from './PlatformLogo.astro';
 
+interface Props {
+  /** h: side by side (wider screens) · v: top to bottom (phones) */
+  layout?: 'h' | 'v';
+}
+const { layout = 'h' } = Astro.props;
+const V = layout === 'v';
+
 const D = 5;
-const ID = 'hero';
-const cx = 210;
-const cy = 150;
+const ID = V ? 'herov' : 'hero';
+const W = V ? 300 : 440;
+const H = V ? 405 : 300;
+const cx = V ? 150 : 210;
+const cy = V ? 196 : 150;
 const r = 52;
-const ly = [40, 84, 128, 172, 216, 260];
-const lx = 400;
+// Logo centres: a column on the right, or a row along the bottom.
+const logos = [0, 1, 2, 3, 4, 5].map((i) => (V ? { x: 40 + 44 * i, y: 362 } : { x: 400, y: 40 + 44 * i }));
+const wire = (i: number) => {
+  const { x, y } = logos[i];
+  return V
+    ? `M${cx} ${cy + r + 6} C${cx} ${cy + r + 60} ${x} 300 ${x} ${y - 15}`
+    : `M${cx + r + 6} ${cy} C330 ${cy} 330 ${y} 384 ${y}`;
+};
+const inPath = V ? `M${cx} 104 L${cx} ${cy}` : `M98 150 L${cx} ${cy}`;
+const playerAt = V ? 'translate(100.4 8)' : 'translate(0 114)';
 
 const k = (n: number) => n.toFixed(3);
 const T0 = (i: number) => 0.3 + 0.05 * i; // dot leaves the eye
@@ -28,7 +45,7 @@ const vis = (t0: number, t1: number) =>
 const dotColor = (c: string) => (c === '#0F1419' ? '#F2F3F5' : c);
 
 const wires = platforms
-  .map((_, i) => `<path id="${ID}-w${i}" d="M${cx + r + 6} ${cy} C330 ${cy} 330 ${ly[i]} 384 ${ly[i]}" fill="none" stroke="#3A3D46" stroke-width=".8" class="hairline"/>`)
+  .map((_, i) => `<path id="${ID}-w${i}" d="${wire(i)}" fill="none" stroke="#3A3D46" stroke-width=".8" class="hairline"/>`)
   .join('');
 const dots = platforms
   .map((p, i) => `<circle class="hairline" r="2.4" fill="${dotColor(p.color)}" opacity="0">${vis(T0(i), T1(i))}${along(`${ID}-w${i}`, T0(i), T1(i))}</circle>`)
@@ -40,17 +57,24 @@ const inputs = [0, 1]
     return `<circle r="2.6" fill="#ffffff" stroke="#6E3AD6" stroke-width="1.2" opacity="0">${vis(t0, t1)}${along(`${ID}-in`, t0, t1)}</circle>`;
   })
   .join('');
-const eye = renderEye({ id: ID, cx, cy, r, fibers: 140 });
+const eye = renderEye({ id: ID, cx, cy, r, fibers: V ? 80 : 140 });
 
 const bloom = (i: number) => {
   const t = T1(i);
   return `0;${k(t)};${k(t + 0.03)};${k(t + 0.16)};${k(t + 0.24)};1`;
 };
 const tipWidth = (tip: string) => tip.length * 5.4 + 18;
+// Tip pill beside the logo (h) or under it (v), kept inside the drawing.
+const tipBox = (i: number, tw: number) => {
+  const { x, y } = logos[i];
+  if (!V) return { rx: 388 - tw, ry: y - 9, tx: 388 - tw / 2, ty: y + 3.4, arrow: `M388 ${y - 3} l4 3 -4 3z` };
+  const rx = Math.min(Math.max(x - tw / 2, 2), W - 2 - tw);
+  return { rx, ry: y + 20, tx: rx + tw / 2, ty: y + 32.4, arrow: `M${x - 3} ${y + 20} l3 -4 3 4z` };
+};
 ---
 
-<div class="flow-wrap">
-<svg class="engine-flow" viewBox="0 0 440 300" data-engine-flow role="group" aria-label="One long video goes into the Repulsly engine and comes out shaped for each platform">
+<div class={`flow-wrap flow-${layout}`}>
+<svg class="engine-flow" viewBox={`0 0 ${W} ${H}`} data-engine-flow data-layout={layout} role="group" aria-label="One long video goes into the Repulsly engine and comes out shaped for each platform">
   <defs>
     <linearGradient id={`${ID}-vs`} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#3b2a6b" /><stop offset=".55" stop-color="#1f1a3a" /><stop offset="1" stop-color="#5a1f3f" />
@@ -62,7 +86,7 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     </filter>
   </defs>
 
-  <path id={`${ID}-in`} d={`M98 150 L${cx} ${cy}`} stroke="#3A3D46" stroke-width=".8" fill="none" class="hairline" />
+  <path id={`${ID}-in`} d={inPath} stroke="#3A3D46" stroke-width=".8" fill="none" class="hairline" />
   <Fragment set:html={wires} />
   <g class="eye-hit" tabindex="0" role="img" aria-label="Repulsly engine">
     <g class="eye" set:html={eye} />
@@ -75,7 +99,7 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
   </g>
 
   <!-- Unnamed video player -->
-  <g class="player" transform="translate(0 114) scale(.8) translate(0 -96)" aria-hidden="true">
+  <g class="player" transform={`${playerAt} scale(.8) translate(0 -96)`} aria-hidden="true">
     <rect x="0" y="96" width="124" height="96" rx="7" fill="#0f0f0f" stroke="#33363E" />
     <g clip-path={`url(#${ID}-vc)`}>
       <rect x="0" y="96" width="124" height="70" fill={`url(#${ID}-vs)`} />
@@ -111,50 +135,33 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
 
   {
     platforms.map((p, i) => {
-      const y = ly[i];
+      const { x: lx, y } = logos[i];
       const tw = tipWidth(p.tip);
+      const tb = tipBox(i, tw);
       return (
         <g class="plat" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
           <circle cx={lx} cy={y} r="15" fill="transparent" />
-          <g filter={`url(#${ID}-gr)`} transform={`translate(${lx - 8} ${y - 8})`}>
+          <g class="base" filter={`url(#${ID}-gr)`} transform={`translate(${lx - 8} ${y - 8})`}>
             <PlatformLogo platform={p.key} size={16} />
           </g>
           <g opacity="0" transform={`translate(${lx - 8} ${y - 8})`}>
             <PlatformLogo platform={p.key} size={16} />
             <animate attributeName="opacity" dur={`${D}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={bloom(i)} />
           </g>
-          <g class="hov" transform={`translate(${lx - 8} ${y - 8})`}>
-            <PlatformLogo platform={p.key} size={16} />
-          </g>
           <g class="tip" aria-hidden="true">
-            <rect x={(388 - tw).toFixed(1)} y={y - 9} width={tw.toFixed(1)} height="18" rx="9" fill="#F2F3F5" />
-            <text x={(388 - tw / 2).toFixed(1)} y={y + 3.4} text-anchor="middle" font-size="9" font-weight="600" fill="#17181C" font-family="Inter Variable, system-ui, sans-serif">{p.tip}</text>
-            <path d={`M388 ${y - 3} l4 3 -4 3z`} fill="#F2F3F5" />
+            <rect x={tb.rx.toFixed(1)} y={tb.ry} width={tw.toFixed(1)} height="18" rx="9" fill="#F2F3F5" />
+            <text x={tb.tx.toFixed(1)} y={tb.ty} text-anchor="middle" font-size="9" font-weight="600" fill="#17181C" font-family="Inter Variable, system-ui, sans-serif">{p.tip}</text>
+            <path d={tb.arrow} fill="#F2F3F5" />
           </g>
         </g>
       );
     })
   }
 </svg>
-<div class="plat-row" role="list" aria-label="Where your content goes">
-  {
-    platforms.map((p) => (
-      <div role="listitem">
-        <span class="plat plat-chip" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
-          <PlatformLogo platform={p.key} size={22} />
-          <span class="chip-tip" aria-hidden="true">{p.tip}</span>
-        </span>
-      </div>
-    ))
-  }
-</div>
 </div>
 
 <style>
-  .flow-wrap {
-    position: relative;
-  }
-  .plat-row {
+  .flow-v {
     display: none;
   }
   .engine-flow {
@@ -184,7 +191,6 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     cursor: pointer;
     outline: none;
   }
-  .plat .hov,
   .plat .tip {
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -192,9 +198,10 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
   .plat .tip {
     transform: translateX(4px);
   }
-  .plat:hover .hov,
-  .plat:focus-visible .hov {
-    opacity: 1;
+  /* Hover shows the logo in colour by lifting the grey filter. */
+  .plat:hover .base,
+  .plat:focus .base {
+    filter: none;
   }
   .plat:hover .tip,
   .plat:focus-visible .tip {
@@ -206,71 +213,21 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     stroke-width: 1.5;
   }
 
-  /* Phone: crop to player + eye; the platforms become a tappable row. */
+  .plat:focus .tip,
+  .eye-hit:focus .eye-tip {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Phones get the top-to-bottom drawing; the side-by-side one is hidden. */
   @media (max-width: 720px) {
-    .flow-wrap {
-      overflow: hidden;
-    }
-    .engine-flow {
-      width: 163%;
-    }
-    .engine-flow :global(.hairline),
-    .engine-flow .plat {
+    .flow-h {
       display: none;
     }
-    .plat-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      list-style: none;
-      margin: var(--space-3) 0 0;
-      padding: 0;
-    }
-    .plat-chip {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-    }
-    .plat-chip :global(svg) {
-      filter: grayscale(1);
-      opacity: 0.6;
-      transition: filter 0.2s ease, opacity 0.2s ease;
-    }
-    .chip-tip {
-      position: absolute;
-      bottom: calc(100% + 6px);
-      left: 50%;
-      transform: translate(-50%, 4px);
-      padding: 0.25rem 0.625rem;
-      border-radius: 999px;
-      background: var(--color-light, #f2f3f5);
-      color: #17181c;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .plat-chip:hover :global(svg),
-    .plat-chip:focus :global(svg) {
-      filter: none;
-      opacity: 1;
-    }
-    .plat-chip:hover .chip-tip,
-    .plat-chip:focus .chip-tip {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-    .plat-chip:focus-visible {
-      outline: 2px solid var(--color-ring);
-      outline-offset: 2px;
+    .flow-v {
+      display: block;
+      max-width: 22rem;
+      margin-inline: auto;
     }
   }
 </style>

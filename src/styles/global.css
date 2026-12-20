@@ -273,6 +273,19 @@ a {
   transform: none;
 }
 
+/* Phones: tighter vertical rhythm. */
+@media (max-width: 720px) {
+  :root {
+    --section-y: 3.5rem;
+  }
+  .section-head {
+    margin-bottom: var(--space-6);
+  }
+  .section-head p {
+    font-size: var(--text-base);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -3,6 +3,7 @@
 // One 5 s loop shared with the pupil: clips arrive as it contracts (0.13),
 // then a dot leaves for each platform in turn and its logo blooms into colour.
 import { renderEye } from '../lib/eye';
+import '../styles/eye.css';
 import { platforms } from '../data/platforms';
 import PlatformLogo from './PlatformLogo.astro';
 
@@ -127,16 +128,18 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     })
   }
 </svg>
-<ul class="plat-row" aria-label="Where your content goes">
+<div class="plat-row" role="list" aria-label="Where your content goes">
   {
     platforms.map((p) => (
-      <li class="plat plat-chip" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
-        <PlatformLogo platform={p.key} size={22} />
-        <span class="chip-tip" aria-hidden="true">{p.tip}</span>
-      </li>
+      <div role="listitem">
+        <span class="plat plat-chip" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
+          <PlatformLogo platform={p.key} size={22} />
+          <span class="chip-tip" aria-hidden="true">{p.tip}</span>
+        </span>
+      </div>
     ))
   }
-</ul>
+</div>
 </div>
 
 <style>

@@ -200,3 +200,16 @@ test('hero eye animations apply to the flow svg', () => {
   for (const cls of ['vein', 'iris-turn', 'iris-flex', 'breathe'])
     assert.match(c, new RegExp(`\\[data-engine-flow\\][^{]*\\.${cls}[^{]*\\{[^}]*animation:`), cls);
 });
+
+// ---------- Final review fixes ----------
+test('hero eye styles do not depend on the CTA eye', () => {
+  const src = (p) => readFileSync(new URL(`../src/components/${p}`, import.meta.url), 'utf8');
+  assert.match(src('EngineFlow.astro'), /import '\.\.\/styles\/eye\.css'/);
+  assert.match(src('EngineEye.astro'), /import '\.\.\/styles\/eye\.css'/);
+  assert.doesNotMatch(src('EngineEye.astro'), /@keyframes/);
+});
+
+test('phone logo row keeps list semantics', () => {
+  assert.doesNotMatch(html(), /<li[^>]*role="img"/);
+  assert.equal(html().match(/role="listitem"/g)?.length, 6);
+});

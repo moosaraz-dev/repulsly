@@ -1,0 +1,172 @@
+---
+// Small looping animation inside each "How it works" node.
+// connect: hairlines draw out to three channels · detect: revolving radar
+// reshape: 3D cubes rearranging · reach: people popping up around a post.
+import { mix } from '../lib/eye';
+
+interface Props {
+  kind: 'connect' | 'detect' | 'reshape' | 'reach';
+}
+const { kind } = Astro.props;
+const k = (n: number) => n.toFixed(3);
+const f = (n: number) => n.toFixed(2);
+const C = 32;
+
+// Frame shown (and frozen) for visitors who prefer reduced motion.
+const still = { connect: 3.2, detect: 0.6, reshape: 0, reach: 3 }[kind];
+
+// --- connect -------------------------------------------------------------
+const channels = [
+  { a: -90, c: '#1877F2' },
+  { a: 30, c: '#DD2A7B' },
+  { a: 150, c: '#FF0000' },
+].map((ch, i) => {
+  const r = (ch.a * Math.PI) / 180;
+  const t = 0.08 + i * 0.18;
+  return { ...ch, x: C + 18 * Math.cos(r), y: C + 18 * Math.sin(r), t };
+});
+
+// --- detect --------------------------------------------------------------
+const wedge = (() => {
+  const r = 24;
+  const a0 = (-55 * Math.PI) / 180;
+  return `M${C} ${C} L${f(C + r * Math.cos(a0))} ${f(C + r * Math.sin(a0))} A${r} ${r} 0 0 1 ${C + r} ${C} Z`;
+})();
+const blips = [
+  { a: 40, r: 12 },
+  { a: 150, r: 20 },
+  { a: 245, r: 16 },
+].map((b) => {
+  const rad = (b.a * Math.PI) / 180;
+  return { x: C + b.r * Math.cos(rad), y: C + b.r * Math.sin(rad), t: b.a / 360 };
+});
+
+// --- reshape -------------------------------------------------------------
+const S = 7.5;
+const h = S * 0.866;
+const cubeFaces = (color: string) => [
+  { d: `M0 ${-S} L${h} ${-S / 2} L0 0 L${-h} ${-S / 2}Z`, fill: mix(color, '#ffffff', 0.35) },
+  { d: `M${-h} ${-S / 2} L0 0 L0 ${S} L${-h} ${S / 2}Z`, fill: color },
+  { d: `M0 0 L${h} ${-S / 2} L${h} ${S / 2} L0 ${S}Z`, fill: mix(color, '#000000', 0.35) },
+];
+// three arrangements: line → pyramid → scatter → line
+const layouts = [
+  [[21, 29], [32, 35], [43, 41]],
+  [[26, 39], [38, 39], [32, 31]],
+  [[41, 29], [22, 36], [33, 43]],
+];
+const cubes = ['#1877F2', '#DD2A7B', '#F58529'].map((color, i) => {
+  const p = layouts.map((l) => l[i].join(' '));
+  return { faces: cubeFaces(color), values: [p[0], p[0], p[1], p[1], p[2], p[2], p[0]].join(';') };
+});
+const cubeTimes = '0;.22;.33;.55;.66;.89;1';
+
+// --- reach ---------------------------------------------------------------
+const people = [
+  { x: 32, y: 36, c: '#8134AF' },
+  { x: 20, y: 41, c: '#1877F2' },
+  { x: 44, y: 41, c: '#DD2A7B' },
+  { x: 25, y: 51, c: '#0A66C2' },
+  { x: 39, y: 51, c: '#F58529' },
+].map((p, i) => ({ ...p, t: 0.12 + i * 0.1 }));
+const pop = (t: number) => `0;${k(t)};${k(t + 0.08)};${k(t + 0.13)};.82;.9;1`;
+---
+
+<svg class="step-anim" viewBox="0 0 64 64" data-step-anim={kind} data-still-time={still} aria-hidden="true">
+  <circle cx={C} cy={C} r="30.5" fill="#17181C" stroke="#A5B4FC" stroke-width="1.5" />
+
+  {
+    kind === 'connect' && (
+      <g>
+        {channels.map((ch) => (
+          <>
+            <line x1={C} y1={C} x2={f(ch.x)} y2={f(ch.y)} stroke={ch.c} stroke-width="1.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+              <animate attributeName="stroke-dashoffset" dur="4s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes={`0;${k(ch.t)};${k(ch.t + 0.14)};.84;.94;1`} />
+            </line>
+            <circle cx={f(ch.x)} cy={f(ch.y)} r="3.6" fill="#24262C" stroke="#3A3D46" />
+            <circle cx={f(ch.x)} cy={f(ch.y)} r="3.6" fill={ch.c} opacity="0">
+              <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={`0;${k(ch.t + 0.14)};${k(ch.t + 0.17)};.84;.94;1`} />
+            </circle>
+          </>
+        ))}
+        <rect x={C - 4} y={C - 4} width="8" height="8" rx="2.2" fill="#F2F3F5" />
+      </g>
+    )
+  }
+
+  {
+    kind === 'detect' && (
+      <g>
+        <defs>
+          <linearGradient id="step-sweep" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#1877F2" stop-opacity="0" />
+            <stop offset=".6" stop-color="#8134AF" stop-opacity=".35" />
+            <stop offset="1" stop-color="#DD2A7B" stop-opacity=".7" />
+          </linearGradient>
+        </defs>
+        <circle cx={C} cy={C} r="12" fill="none" stroke="#30333A" />
+        <circle cx={C} cy={C} r="20" fill="none" stroke="#30333A" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from={`0 ${C} ${C}`} to={`360 ${C} ${C}`} dur="3s" repeatCount="indefinite" />
+          <path d={wedge} fill="url(#step-sweep)" />
+          <line x1={C} y1={C} x2={C + 24} y2={C} stroke="#F2F3F5" stroke-width="1" stroke-linecap="round" />
+        </g>
+        {blips.map((b) => (
+          <g>
+            <circle cx={f(b.x)} cy={f(b.y)} r="2.4" fill="#F2F3F5" opacity="0">
+              <animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;0;1;.15;0" keyTimes={`0;${k(b.t)};${k(b.t + 0.02)};${k(Math.min(b.t + 0.28, 0.99))};1`} />
+            </circle>
+            <circle cx={f(b.x)} cy={f(b.y)} r="2.4" fill="none" stroke="#A5B4FC" opacity="0">
+              <animate attributeName="r" dur="3s" repeatCount="indefinite" values="2.4;2.4;7;7" keyTimes={`0;${k(b.t)};${k(Math.min(b.t + 0.2, 0.99))};1`} />
+              <animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes={`0;${k(b.t)};${k(b.t + 0.01)};${k(Math.min(b.t + 0.2, 0.99))};1`} />
+            </circle>
+          </g>
+        ))}
+        <circle cx={C} cy={C} r="2" fill="#F2F3F5" />
+      </g>
+    )
+  }
+
+  {
+    kind === 'reshape' && (
+      <g>
+        {cubes.map((cube) => (
+          <g>
+            <animateTransform attributeName="transform" type="translate" dur="4.5s" repeatCount="indefinite" calcMode="spline" values={cube.values} keyTimes={cubeTimes} keySplines="0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .25 1" />
+            {cube.faces.map((face) => <path class="face" d={face.d} fill={face.fill} stroke="#17181C" stroke-width=".4" />)}
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    kind === 'reach' && (
+      <g>
+        <rect x={C - 5} y="14" width="10" height="8" rx="2" fill="#F2F3F5" />
+        <circle cx={C} cy="18" r="6" fill="none" stroke="#A5B4FC" opacity="0">
+          <animate attributeName="r" dur="4s" repeatCount="indefinite" values="6;6;20;20" keyTimes="0;.04;.4;1" />
+          <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;.7;0;0" keyTimes="0;.04;.4;1" />
+        </circle>
+        {people.map((p) => (
+          <g transform={`translate(${p.x} ${p.y})`}>
+            <g class="person">
+              <animateTransform attributeName="transform" type="scale" dur="4s" repeatCount="indefinite" values="0;0;1.25;1;1;0;0" keyTimes={pop(p.t)} />
+              <circle cx="0" cy="-4.6" r="2.5" fill={p.c} />
+              <path d="M-4.2 2.8 a4.2 4.2 0 0 1 8.4 0z" fill={p.c} />
+            </g>
+          </g>
+        ))}
+      </g>
+    )
+  }
+</svg>
+
+<style is:global>
+  .step-anim {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+</style>

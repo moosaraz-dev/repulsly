@@ -137,14 +137,14 @@ const hold = (from: number) => `0;${k(from)};${k(from + 0.02)};.94;.98;1`;
   <rect x=".5" y=".5" width="419" height="229" rx="16" fill="none" stroke="#30333A" />
 </svg>
 
-<style>
+<style is:global>
   .control-flow {
     display: block;
     width: 100%;
     height: auto;
     filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.45));
   }
-  .mono {
+  .control-flow .mono {
     font-family: var(--font-mono);
   }
 </style>

@@ -1,8 +1,10 @@
 ---
 import { howItWorks } from '../data/site';
+import StepAnim from './StepAnim.astro';
 
 // Engine stages, in order. Labels are part of the design, not CMS copy.
 const labels = ['CONNECT', 'DETECT', 'RESHAPE', 'REACH'];
+const kinds = ['connect', 'detect', 'reshape', 'reach'] as const;
 // Spectrum hairline under each step, in platform order.
 const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
 ---
@@ -18,8 +20,8 @@ const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
         howItWorks.steps.map((step, i) => (
           <li data-reveal style={`--reveal-delay:${i * 80}ms;--hue:${hues[i % hues.length]}`}>
             <div class="node-row" aria-hidden="true">
-              <span class="node">{String(i + 1).padStart(2, '0')}</span>
-              <span class="label">{labels[i] ?? 'STEP'}</span>
+              <span class="node"><StepAnim kind={kinds[i % kinds.length]} /></span>
+              <span class="label"><span class="num">{String(i + 1).padStart(2, '0')}</span> {labels[i] ?? 'STEP'}</span>
             </div>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
@@ -51,8 +53,8 @@ const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
   .pipeline::before {
     content: '';
     position: absolute;
-    top: 1.125rem;
-    left: 1.125rem;
+    top: 2rem;
+    left: 2rem;
     right: 0;
     height: 2px;
     background: linear-gradient(90deg, var(--color-accent), rgb(165 180 252 / 0.15));
@@ -70,17 +72,17 @@ const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
   }
   .node {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    display: block;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
     border-radius: 999px;
     background: var(--color-background);
-    border: 2px solid var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 600;
+    box-shadow: 0 0 0 6px var(--color-surface-alt), 0 0 24px -6px rgb(165 180 252 / 0.45);
+  }
+  .num {
     color: var(--color-accent);
+    font-weight: 600;
   }
   .label {
     padding: 0.125rem 0.5rem;
@@ -134,14 +136,14 @@ const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
     .pipeline::before {
       top: 0;
       bottom: 0;
-      left: 1.0625rem;
+      left: calc(2rem - 1px);
       right: auto;
       width: 2px;
       height: auto;
       background: linear-gradient(180deg, var(--color-accent), rgb(165 180 252 / 0.15));
     }
     li {
-      padding-left: 3.25rem;
+      padding-left: 5.25rem;
     }
     .node-row {
       position: absolute;
@@ -152,7 +154,7 @@ const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
       display: none;
     }
     h3 {
-      margin-top: 0.375rem;
+      margin-top: 1.25rem;
     }
   }
 </style>

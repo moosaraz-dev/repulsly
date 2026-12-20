@@ -99,7 +99,7 @@ test('pipeline uses json copy', () => {
 });
 
 test('pipeline labels', () => {
-  for (const l of ['CONNECT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`>${l}<`));
+  for (const l of ['CONNECT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`[> ]${l}<`));
 });
 
 // ---------- Sections (Task 6) ----------
@@ -294,4 +294,42 @@ test('control section shows an animated weekly review calendar', () => {
 test('offscreen pause covers every animated svg', () => {
   const scripts = [...html().matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') + assets('.js');
   for (const a of ['data-engine-flow', 'data-engine-eye', 'data-problem-flow', 'data-control-flow']) assert.match(scripts, new RegExp(a), a);
+});
+
+// ---------- How it works step animations ----------
+const stepSvg = (kind) => {
+  const h = html();
+  const i = h.indexOf(`data-step-anim="${kind}"`);
+  assert.ok(i > 0, `${kind} animation present`);
+  return h.slice(i, h.indexOf('</svg>', i));
+};
+
+test('each step circle is animated', () => {
+  const h = html();
+  const i = h.indexOf('id="how-it-works"');
+  const s = h.slice(i, h.indexOf('</section>', i));
+  assert.equal(s.match(/data-step-anim="/g)?.length, 4);
+  for (const n of ['01', '02', '03', '04']) assert.match(s, new RegExp(`>${n}<`), `step number ${n}`);
+});
+
+test('detect revolves', () => {
+  assert.match(stepSvg('detect'), /animateTransform[^>]*type="rotate"/);
+});
+
+test('reshape moves 3d cubes', () => {
+  const s = stepSvg('reshape');
+  assert.ok((s.match(/class="face"/g)?.length ?? 0) >= 9, 'three cubes with three faces each');
+  assert.match(s, /animateTransform[^>]*type="translate"/);
+});
+
+test('reach pops people', () => {
+  const s = stepSvg('reach');
+  assert.ok((s.match(/class="person"/g)?.length ?? 0) >= 4);
+  assert.match(s, /animateTransform[^>]*type="scale"/);
+});
+
+test('step animations pause offscreen and have a still frame', () => {
+  const scripts = [...html().matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') + assets('.js');
+  assert.match(scripts, /data-step-anim/);
+  assert.match(scripts, /stillTime/);
 });

@@ -128,7 +128,7 @@ const ghostKeys = (t: number) => `0;${k(t)};${k(t + 0.08)};${k(t + 0.22)};1`;
   }
 </svg>
 
-<style>
+<style is:global>
   .problem-flow {
     display: block;
     width: 100%;
@@ -136,7 +136,7 @@ const ghostKeys = (t: number) => `0;${k(t)};${k(t + 0.08)};${k(t + 0.22)};1`;
     height: auto;
     overflow: visible;
   }
-  .mono {
+  .problem-flow .mono {
     font-family: var(--font-mono);
   }
 </style>

@@ -4,11 +4,15 @@ import Icon from './Icon.astro';
 ---
 
 <section id="other-services" class="section section-alt" aria-labelledby="other-title">
-  <div class="container">
-    <div class="section-head" data-reveal>
+  <div class="container layout">
+    <div class="intro section-head" data-reveal>
       <span class="eyebrow">{otherServices.eyebrow}</span>
       <h2 id="other-title">{otherServices.title}</h2>
       <p>{otherServices.body}</p>
+      <a class="btn btn-primary btn-lg quote" href={mailto(quote.subject, quote.body)}>
+        {quote.label}
+        <Icon name="arrow" />
+      </a>
     </div>
     <div class="groups">
       {
@@ -27,26 +31,28 @@ import Icon from './Icon.astro';
         ))
       }
     </div>
-    <div class="actions" data-reveal>
-      <a class="btn btn-secondary btn-lg" href={mailto(quote.subject, quote.body)}>
-        {quote.label}
-        <Icon name="arrow" />
-      </a>
-    </div>
   </div>
 </section>
 
 <style>
-  .groups {
+  .layout {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+    align-items: start;
   }
-  .group {
-    padding: var(--space-6);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+  .intro {
+    position: sticky;
+    top: 6rem;
+    margin-bottom: 0;
+  }
+  .quote {
+    margin-top: var(--space-6);
+  }
+  .group + .group {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
   }
   h3 {
     font-family: var(--font-mono);
@@ -58,14 +64,16 @@ import Icon from './Icon.astro';
   }
   ul {
     list-style: none;
-    margin: var(--space-5) 0 0;
+    margin: var(--space-4) 0 0;
     padding: 0;
     display: grid;
-    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-6);
   }
   li {
     display: grid;
     gap: var(--space-1);
+    align-content: start;
   }
   strong {
     font-weight: 600;
@@ -74,11 +82,17 @@ import Icon from './Icon.astro';
     font-size: var(--text-sm);
     color: var(--color-muted-foreground);
   }
-  .actions {
-    margin-top: var(--space-6);
-  }
   @media (max-width: 900px) {
-    .groups {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+    .intro {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    ul {
       grid-template-columns: 1fr;
     }
   }

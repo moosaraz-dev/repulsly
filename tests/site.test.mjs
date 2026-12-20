@@ -387,6 +387,17 @@ test('what you get ends with the free sample call to action', () => {
   assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });
 
+// ---------- Custom work: the quote button stays in view ----------
+test('custom work keeps the quote button beside the services, before the list', () => {
+  const h = html();
+  const a = h.indexOf('<section id="other-services"');
+  const s = h.slice(a, h.indexOf('</section>', a));
+  const aside = s.match(/<div class="intro[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<div class="groups/);
+  assert.ok(aside, 'intro column before the groups');
+  assert.match(aside[1], /<a class="btn btn-primary[^"]*" href="mailto:[^"]*subject=Quote%20request/);
+  assert.match(css().replace(/\s+/g, ''), /\.intro[^{]*\{[^}]*position:sticky/);
+});
+
 // ---------- Pricing: the price is the button ----------
 test('each plan button holds its price, no free sample button per card', () => {
   const h = html();

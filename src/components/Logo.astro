@@ -15,7 +15,7 @@ const { inverse = false } = Astro.props;
       stroke-width="2.6"
       stroke-linecap="round"
       stroke-linejoin="round"></path>
-    <circle cx="23.5" cy="9.5" r="2.5" fill="#c2410c"></circle>
+    <circle cx="23.5" cy="9.5" r="2.5" fill="#a5b4fc"></circle>
   </svg>
   <span class="word">Repulsly</span>
 </span>
@@ -28,24 +28,24 @@ const { inverse = false } = Astro.props;
     color: var(--color-foreground);
   }
   .tile {
-    fill: var(--color-primary);
+    fill: #f2f3f5;
   }
   .mark {
-    stroke: var(--color-background);
+    stroke: #17181c;
   }
   .word {
     font-family: var(--font-heading);
-    font-size: 1.375rem;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
   .inverse {
     color: var(--color-on-primary);
   }
   .inverse .tile {
-    fill: var(--color-background);
+    fill: #17181c;
   }
   .inverse .mark {
-    stroke: var(--color-primary);
+    stroke: #f2f3f5;
   }
 </style>

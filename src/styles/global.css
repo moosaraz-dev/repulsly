@@ -1,29 +1,35 @@
-/* Repulsly design tokens
-   Base: ui-ux-pro-max "Trust & Authority" + Minimalism/Swiss (B2B service navy).
-   Adjusted for "warm": paper background, terracotta accent, editorial serif headings. */
+/* Repulsly design tokens: "Graphite" engine design
+   (docs/superpowers/specs/2026-12-20-engine-redesign-design.md).
+   Dark grey page; the spectrum colour lives only in the engine eye. */
 
 :root {
+  color-scheme: dark;
+
   /* Color */
-  --color-primary: #0f172a;          /* ink navy */
-  --color-on-primary: #ffffff;
-  --color-secondary: #334155;
-  --color-background: #faf7f2;       /* warm paper */
-  --color-surface: #ffffff;
-  --color-surface-alt: #f3eee6;
-  --color-foreground: #0f172a;
-  --color-muted-foreground: #57534e; /* 7:1 on paper */
-  --color-border: #e6dfd4;
-  --color-border-strong: #d6ccbd;
-  --color-accent: #c2410c;           /* terracotta, 5.2:1 with white */
-  --color-accent-hover: #9a3412;
-  --color-on-accent: #ffffff;
-  --color-accent-soft: #fbeee6;
-  --color-ring: #0f172a;
-  --color-ink-muted: #cbd5e1;        /* text on navy, 11:1 */
+  --color-background: #17181c;       /* page */
+  --color-surface-alt: #1e2025;      /* section bands, footer */
+  --color-surface: #24262c;          /* cards */
+  --color-border: #30333a;           /* lines */
+  --color-border-strong: #3a3d46;
+  --color-foreground: #f2f3f5;       /* text */
+  --color-muted-foreground: #a2a6b2; /* muted text, 7:1 on page */
+  --color-accent: #a5b4fc;           /* soft indigo: headline accent, links */
+  --color-on-light: #17181c;
+  --color-light: #f2f3f5;            /* light pill buttons */
+  --color-ring: #a5b4fc;
+  --color-primary: #f2f3f5;
+  --color-on-primary: #17181c;
+  /* Older names still used by some components; dark-friendly values. */
+  --color-secondary: #c9ccd6;
+  --color-accent-hover: #c7d0fe;
+  --color-on-accent: #17181c;
+  --color-accent-soft: rgb(165 180 252 / 0.12);
+  --color-ink-muted: #a2a6b2;
 
   /* Type */
-  --font-heading: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -51,8 +57,8 @@
   --container: 72rem;
   --container-narrow: 46rem;
 
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-fast: 160ms;
@@ -87,9 +93,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   margin: 0;
   text-wrap: balance;
 }
@@ -118,6 +124,10 @@ a {
   color: inherit;
 }
 
+::selection {
+  background: rgb(165 180 252 / 0.35);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: 3px;
@@ -130,8 +140,8 @@ a {
   top: -100px;
   z-index: 100;
   padding: var(--space-3) var(--space-4);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-light);
+  color: var(--color-on-light);
   border-radius: var(--radius-sm);
 }
 .skip-link:focus {
@@ -164,15 +174,17 @@ a {
 }
 .section-alt {
   background: var(--color-surface-alt);
+  border-block: 1px solid var(--color-border);
 }
 
 .eyebrow {
   display: inline-block;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-muted-foreground);
 }
 
 .section-head {
@@ -219,11 +231,11 @@ a {
   transform: translateY(1px);
 }
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: #f2f3f5;
+  color: #17181c;
 }
 .btn-primary:hover {
-  background: var(--color-accent-hover);
+  background: #ffffff;
 }
 .btn-secondary {
   background: transparent;
@@ -231,7 +243,7 @@ a {
   border-color: var(--color-border-strong);
 }
 .btn-secondary:hover {
-  border-color: var(--color-foreground);
+  border-color: var(--color-muted-foreground);
 }
 .btn-lg {
   min-height: 56px;

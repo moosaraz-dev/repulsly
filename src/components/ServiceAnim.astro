@@ -1,0 +1,269 @@
+---
+// Small looping preview of each content type in "What you get".
+// short: a vertical clip with karaoke captions · carousel: slides swiping
+// thread: posts typing down a thread · linkedin: a post writing itself and
+// collecting reactions · stories: segments filling · blog: our article
+// climbing to the top of search results.
+interface Props {
+  kind: 'short' | 'carousel' | 'thread' | 'linkedin' | 'stories' | 'blog';
+}
+const { kind } = Astro.props;
+const D = '6s';
+const id = `sa-${kind}`;
+const k = (n: number) => +n.toFixed(3);
+
+// Frame shown (and frozen) for visitors who prefer reduced motion.
+const still = { short: 3.2, carousel: 1, thread: 5, linkedin: 5, stories: 2.5, blog: 5 }[kind];
+
+const SPEC = ['#0A66C2', '#7C3AED', '#DD2A7B', '#F77737', '#FF0000'];
+const DIM = '#3a3d46';
+const TEXT = '#c9ccd6';
+
+// short: caption words light up one after another
+const words = [
+  { x: 95, w: 16, a: 0.08, b: 0.38 },
+  { x: 113, w: 22, a: 0.38, b: 0.68 },
+  { x: 137, w: 12, a: 0.68, b: 0.95 },
+];
+
+// carousel: three slides
+const slides = [SPEC[2], SPEC[1], SPEC[0]];
+
+// thread: three posts typing down the thread
+const posts = [0, 1, 2].map((i) => {
+  const y = 28 + 44 * i;
+  const t = 0.06 + 0.26 * i;
+  return { y, t, e: k(t + 0.16) };
+});
+
+// linkedin: text lines writing in, reactions popping
+const liLines = [
+  { y: 48, w: 110, t: 0.06 },
+  { y: 57, w: 104, t: 0.16 },
+  { y: 66, w: 66, t: 0.26 },
+];
+const reactions = [
+  { cx: 64, c: '#378FE9', t: 0.56 },
+  { cx: 72, c: '#5F9B41', t: 0.62 },
+  { cx: 80, c: '#DF704D', t: 0.68 },
+];
+
+// stories: three segments
+const segs = [0, 1, 2].map((i) => ({ x: 89 + 22 * i, a: k(i / 3), b: k((i + 1) / 3) }));
+---
+
+<svg
+  class="svc-anim"
+  viewBox="0 0 240 160"
+  role="img"
+  aria-hidden="true"
+  data-service-anim={kind}
+  data-still-time={still}
+>
+  <defs>
+    <linearGradient id={`${id}-spec`} x1="0" x2="1">
+      {SPEC.map((c, i) => <stop offset={i / (SPEC.length - 1)} stop-color={c} />)}
+    </linearGradient>
+    <clipPath id={`${id}-clip`}>
+      {kind === 'carousel' ? <rect x="70" y="16" width="100" height="100" rx="8" /> : <rect x="83" y="12" width="74" height="136" rx="10" />}
+    </clipPath>
+  </defs>
+
+  {kind === 'short' && (
+    <g>
+      <rect x="83" y="12" width="74" height="136" rx="10" fill="#1a1c21" stroke={DIM} />
+      <g clip-path={`url(#${id}-clip)`}>
+        <circle cx="100" cy="46" r="34" fill="#DD2A7B" opacity=".26">
+          <animate attributeName="cx" values="100;140;100" dur={D} repeatCount="indefinite" />
+        </circle>
+        <circle cx="142" cy="104" r="30" fill="#4f46e5" opacity=".3">
+          <animate attributeName="cy" values="104;64;104" dur={D} repeatCount="indefinite" />
+        </circle>
+        <circle cx="120" cy="64" r="13" fill="#2c2f37" />
+        <path d="M96 100 Q120 72 144 100 Z" fill="#2c2f37" />
+        {words.map((w) => (
+          <rect x={w.x} y="106" width={w.w} height="6" rx="3" fill="#4a4d57">
+            <animate attributeName="fill" values="#4a4d57;#ffffff;#4a4d57;#4a4d57" keyTimes={`0;${w.a};${w.b};1`} calcMode="discrete" dur={D} repeatCount="indefinite" />
+          </rect>
+        ))}
+        <rect x="89" y="138" width="62" height="2" rx="1" fill="#ffffff" opacity=".18" />
+        <rect x="89" y="138" width="0" height="2" rx="1" fill={`url(#${id}-spec)`}>
+          <animate attributeName="width" values="0;62" dur={D} repeatCount="indefinite" />
+        </rect>
+        <g transform="translate(148 84)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1;1.7;1;1" keyTimes="0;.55;.6;.68;1" dur={D} repeatCount="indefinite" />
+            <path d="M0 3.2C-6-1-4.4-6.4 0-3C4.4-6.4 6-1 0 3.2Z" fill="#6b6e78">
+              <animate attributeName="fill" values="#6b6e78;#FF3040;#6b6e78;#6b6e78" keyTimes="0;.57;.97;1" calcMode="discrete" dur={D} repeatCount="indefinite" />
+            </path>
+          </g>
+        </g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'carousel' && (
+    <g>
+      <rect x="70" y="16" width="100" height="100" rx="8" fill="#1a1c21" stroke={DIM} />
+      <g clip-path={`url(#${id}-clip)`}>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-100 0;-100 0;-200 0;-200 0;0 0" keyTimes="0;.25;.33;.58;.66;.92;1" dur={D} repeatCount="indefinite" />
+          {slides.map((c, j) => (
+            <g transform={`translate(${100 * j} 0)`}>
+              <rect x="80" y="26" width="80" height="44" rx="5" fill={c} opacity=".45" />
+              <rect x="80" y="80" width="62" height="6" rx="3" fill={TEXT} opacity=".75" />
+              <rect x="80" y="92" width="44" height="6" rx="3" fill="#4a4d57" />
+              <text x="156" y="106" text-anchor="end" class="mono" font-size="8" fill="#8a8d97">{j + 1}/3</text>
+            </g>
+          ))}
+        </g>
+      </g>
+      {[0, 1, 2].map((j) => (
+        <circle cx={110 + 10 * j} cy="132" r="2.5" fill={j === 0 ? '#ffffff' : '#4a4d57'}>
+          <animate
+            attributeName="fill"
+            values={j === 0 ? '#ffffff;#4a4d57;#ffffff;#ffffff' : '#4a4d57;#ffffff;#4a4d57;#4a4d57'}
+            keyTimes={['0;.3;.96;1', '0;.3;.63;1', '0;.63;.96;1'][j]}
+            calcMode="discrete"
+            dur={D}
+            repeatCount="indefinite"
+          />
+        </circle>
+      ))}
+    </g>
+  )}
+
+  {kind === 'thread' && (
+    <g>
+      <animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur={D} repeatCount="indefinite" />
+      {posts.map((p, i) => (
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1" keyTimes={`0;${p.t};${k(p.t + 0.04)};1`} dur={D} repeatCount="indefinite" />
+          <circle cx="62" cy={p.y} r="9" fill="#2c2f37" stroke="#ffffff" stroke-opacity=".25" />
+          <rect x="78" y={p.y - 8} width="34" height="5" rx="2.5" fill={TEXT} opacity=".75" />
+          {i < 2 ? (
+            <>
+              <rect x="78" y={p.y + 1} width="0" height="5" rx="2.5" fill="#5a5d67">
+                <animate attributeName="width" values="0;0;104;104" keyTimes={`0;${p.t};${p.e};1`} dur={D} repeatCount="indefinite" />
+              </rect>
+              <rect x="78" y={p.y + 10} width="0" height="5" rx="2.5" fill="#5a5d67">
+                <animate attributeName="width" values="0;0;70;70" keyTimes={`0;${k(p.t + 0.08)};${p.e};1`} dur={D} repeatCount="indefinite" />
+              </rect>
+            </>
+          ) : (
+            <rect x="78" y={p.y + 1} width="104" height="16" rx="4" fill={`url(#${id}-spec)`} opacity=".45" />
+          )}
+          {i < 2 && (
+            <line x1="62" y1={p.y + 11} x2="62" y2={p.y + 33} stroke="#ffffff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="22" stroke-dashoffset="22">
+              <animate attributeName="stroke-dashoffset" values="22;22;0;0" keyTimes={`0;${p.e};${k(posts[i + 1].t)};1`} dur={D} repeatCount="indefinite" />
+            </line>
+          )}
+        </g>
+      ))}
+    </g>
+  )}
+
+  {kind === 'linkedin' && (
+    <g>
+      <rect x="50" y="12" width="140" height="136" rx="8" fill="#1a1c21" stroke={DIM} />
+      <circle cx="66" cy="30" r="8" fill="#2c2f37" stroke="#0A66C2" stroke-opacity=".6" />
+      <rect x="80" y="24" width="40" height="5" rx="2.5" fill={TEXT} opacity=".75" />
+      <rect x="80" y="32" width="28" height="4" rx="2" fill="#4a4d57" />
+      {liLines.map((l) => (
+        <rect x="60" y={l.y} width="0" height="5" rx="2.5" fill="#5a5d67">
+          <animate attributeName="width" values={`0;0;${l.w};${l.w};0`} keyTimes={`0;${l.t};${k(l.t + 0.1)};.94;1`} dur={D} repeatCount="indefinite" />
+        </rect>
+      ))}
+      <rect x="60" y="78" width="120" height="38" rx="5" fill="#0A66C2" opacity="0">
+        <animate attributeName="opacity" values="0;0;.3;.3;0" keyTimes="0;.38;.46;.94;1" dur={D} repeatCount="indefinite" />
+      </rect>
+      {reactions.map((r) => (
+        <g transform={`translate(${r.cx} 130)`}>
+          <circle r="5" fill={r.c} stroke="#1a1c21" stroke-width="1.5" opacity="0">
+            <animate attributeName="opacity" values="0;0;1;1;0" keyTimes={`0;${r.t};${k(r.t + 0.02)};.94;1`} dur={D} repeatCount="indefinite" />
+            <animate attributeName="r" values="5;5;7;5;5" keyTimes={`0;${r.t};${k(r.t + 0.03)};${k(r.t + 0.07)};1`} dur={D} repeatCount="indefinite" />
+          </circle>
+        </g>
+      ))}
+      <rect x="92" y="128" width="0" height="4" rx="2" fill="#4a4d57">
+        <animate attributeName="width" values="0;0;26;26;0" keyTimes="0;.7;.8;.94;1" dur={D} repeatCount="indefinite" />
+      </rect>
+    </g>
+  )}
+
+  {kind === 'stories' && (
+    <g>
+      <rect x="83" y="12" width="74" height="136" rx="10" fill="#1a1c21" stroke={DIM} />
+      <g clip-path={`url(#${id}-clip)`}>
+        <rect x="83" y="12" width="74" height="136" fill="#DD2A7B" opacity=".22">
+          <animate attributeName="fill" values="#DD2A7B;#7C3AED;#F77737;#F77737" keyTimes={`0;${segs[1].a};${segs[2].a};1`} calcMode="discrete" dur={D} repeatCount="indefinite" />
+        </rect>
+        {segs.map((s) => (
+          <>
+            <rect x={s.x} y="18" width="20" height="2" rx="1" fill="#ffffff" opacity=".25" />
+            <rect x={s.x} y="18" width="0" height="2" rx="1" fill="#ffffff">
+              <animate attributeName="width" values={s.a === 0 ? '0;20;20' : '0;0;20;20'} keyTimes={s.a === 0 ? `0;${s.b};1` : `0;${s.a};${s.b};1`} dur={D} repeatCount="indefinite" />
+            </rect>
+          </>
+        ))}
+        <circle cx="94" cy="30" r="5" fill="#2c2f37" stroke="#ffffff" stroke-opacity=".5" />
+        <g opacity="0">
+          <animate attributeName="opacity" values="1;0;0" keyTimes={`0;${segs[1].a};1`} calcMode="discrete" dur={D} repeatCount="indefinite" />
+          <circle cx="120" cy="76" r="16" fill="#2c2f37" />
+          <rect x="100" y="100" width="40" height="6" rx="3" fill="#ffffff" opacity=".85" />
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes={`0;${segs[1].a};${segs[2].a};1`} calcMode="discrete" dur={D} repeatCount="indefinite" />
+          <rect x="96" y="66" width="48" height="28" rx="6" fill="#ffffff" opacity=".92" />
+          <rect x="101" y="72" width="38" height="6" rx="3" fill="#7C3AED" opacity=".55" />
+          <rect x="101" y="82" width="24" height="6" rx="3" fill="#7C3AED" opacity=".3" />
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1" keyTimes={`0;${segs[2].a};1`} calcMode="discrete" dur={D} repeatCount="indefinite" />
+          <rect x="98" y="72" width="44" height="14" rx="7" fill={`url(#${id}-spec)`} />
+          <rect x="106" y="77" width="28" height="4" rx="2" fill="#ffffff" opacity=".9" />
+        </g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'blog' && (
+    <g>
+      <rect x="30" y="12" width="180" height="136" rx="8" fill="#1a1c21" stroke={DIM} />
+      {[42, 50, 58].map((cx) => <circle cx={cx} cy="22" r="2.5" fill={DIM} />)}
+      <rect x="44" y="32" width="152" height="14" rx="7" fill="none" stroke={DIM} />
+      <circle cx="54" cy="39" r="3.2" fill="none" stroke="#8a8d97" stroke-width="1.2" />
+      <rect x="62" y="37" width="0" height="4" rx="2" fill="#8a8d97">
+        <animate attributeName="width" values="0;0;60;60" keyTimes="0;.04;.2;1" dur={D} repeatCount="indefinite" />
+      </rect>
+      {[
+        { y: 56, ours: false, move: '0 0;0 0;0 26;0 26;0 0' },
+        { y: 82, ours: false, move: '0 0;0 0;0 26;0 26;0 0' },
+        { y: 108, ours: true, move: '0 0;0 0;0 -52;0 -52;0 0' },
+      ].map((r) => (
+        <g>
+          <animateTransform attributeName="transform" type="translate" values={r.move} keyTimes="0;.36;.52;.92;1" dur={D} repeatCount="indefinite" />
+          <rect x="44" y={r.y} width="152" height="20" rx="4" fill="#24262c" stroke={r.ours ? `url(#${id}-spec)` : 'none'} stroke-opacity=".7" />
+          <rect x="52" y={r.y + 5} width={r.ours ? 78 : 64} height="4" rx="2" fill={r.ours ? `url(#${id}-spec)` : '#5a5d67'} />
+          <rect x="52" y={r.y + 12} width="44" height="3" rx="1.5" fill="#3f424b" />
+        </g>
+      ))}
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.54;.58;.92;1" dur={D} repeatCount="indefinite" />
+        <rect x="168" y="61" width="20" height="10" rx="5" fill="#ffffff" opacity=".9" />
+        <text x="178" y="68.6" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#1a1c21">#1</text>
+      </g>
+    </g>
+  )}
+</svg>
+
+<style is:global>
+  .svc-anim {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .svc-anim .mono {
+    font-family: var(--font-mono);
+  }
+</style>

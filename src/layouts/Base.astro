@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -22,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#faf7f2" />
+    <meta name="theme-color" content="#17181C" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -56,6 +55,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
           { rootMargin: '0px 0px -10% 0px' },
         );
         els.forEach((el) => io.observe(el));
+      }
+    </script>
+    <script>
+      // Engine motion: pause SMIL + CSS animation when off screen or when the
+      // visitor prefers reduced motion (then it stays on its first frame).
+      const engines = document.querySelectorAll<SVGSVGElement>('[data-engine-flow], [data-engine-eye], [data-problem-flow], [data-control-flow], [data-step-anim], [data-service-anim]');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const setPaused = (svg: SVGSVGElement, paused: boolean) => {
+        if (paused) svg.pauseAnimations();
+        else svg.unpauseAnimations();
+        svg.classList.toggle('is-paused', paused);
+      };
+      if (still) {
+        engines.forEach((svg) => {
+          svg.setCurrentTime(Number(svg.dataset.stillTime ?? 0));
+          setPaused(svg, true);
+        });
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) setPaused(e.target as SVGSVGElement, !e.isIntersecting);
+        });
+        engines.forEach((svg) => io.observe(svg));
       }
     </script>
   </body>

@@ -1,5 +1,6 @@
 ---
 import { problem } from '../data/site';
+import ProblemFlow from './ProblemFlow.astro';
 ---
 
 <section class="section section-alt" aria-labelledby="problem-title">
@@ -7,6 +8,10 @@ import { problem } from '../data/site';
     <div data-reveal>
       <span class="eyebrow">The problem</span>
       <h2 id="problem-title">{problem.title}</h2>
+      <figure class="flow" aria-label={`${problem.graphic.from}, then ${problem.graphic.to}. ${problem.graphic.caption}`}>
+        <ProblemFlow />
+        <figcaption>{problem.graphic.caption}</figcaption>
+      </figure>
     </div>
     <div class="body" data-reveal style="--reveal-delay:80ms">
       {problem.body.map((p) => <p>{p}</p>)}
@@ -34,14 +39,22 @@ import { problem } from '../data/site';
     font-size: var(--text-lg);
     color: var(--color-muted-foreground);
   }
+  .flow {
+    margin: var(--space-7) 0 0;
+  }
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
   blockquote {
     margin: var(--space-4) 0 0;
     padding-left: var(--space-5);
     border-left: 3px solid var(--color-accent);
   }
   blockquote p {
-    font-family: var(--font-heading);
-    font-style: italic;
+    font-weight: 500;
     font-size: var(--text-xl);
     line-height: 1.35;
     color: var(--color-foreground);

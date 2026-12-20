@@ -2,8 +2,8 @@
   "name": "Repulsly",
   "url": "https://repulsly.com",
   "contactEmail": "hello@repulsly.com",
-  "title": "Repulsly | One video in. A month of content out.",
-  "description": "Send us one long video. We turn it into captioned shorts, carousels, X and LinkedIn posts, and blog posts, ready for every platform your audience uses.",
+  "title": "Repulsly | Stop being your own social media manager",
+  "description": "Tired of fumbling with Canva after every video? Repulsly turns each upload into shorts, carousels and posts, and posts them for you.",
   "cta": {
     "label": "Get a free sample from your video",
     "subject": "Free sample request",
@@ -19,16 +19,22 @@
       "href": "#what-you-get"
     },
     {
-      "label": "Samples",
-      "href": "#samples"
-    },
-    {
       "label": "Pricing",
       "href": "#pricing"
+    },
+    {
+      "label": "Other services",
+      "href": "#other-services"
     },
     {
       "label": "FAQ",
       "href": "#faq"
     }
-  ]
+  ],
+  "tagline": "Stop being your own social media manager.",
+  "quote": {
+    "label": "Get a quote",
+    "subject": "Quote request",
+    "body": "Hi Repulsly,\n\nI'd like a quote for:\n\n"
+  }
 }

@@ -1,0 +1,99 @@
+---
+import { otherServices, quote, mailto } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="other-services" class="section section-alt" aria-labelledby="other-title">
+  <div class="container">
+    <div class="head" data-reveal>
+      <div class="section-head">
+        <span class="eyebrow">{otherServices.eyebrow}</span>
+        <h2 id="other-title">{otherServices.title}</h2>
+        <p>{otherServices.body}</p>
+      </div>
+      <a class="btn btn-primary btn-lg quote" href={mailto(quote.subject, quote.body)}>
+        {quote.label}
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="groups">
+      {
+        otherServices.groups.map((g, i) => (
+          <div class="group" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span>{item.body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .group {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  h3 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  ul {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  li {
+    display: grid;
+    gap: var(--space-1);
+  }
+  strong {
+    font-weight: 600;
+  }
+  li span {
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-7);
+  }
+  .head .section-head {
+    margin-bottom: 0;
+  }
+  .quote {
+    flex-shrink: 0;
+  }
+  @media (max-width: 900px) {
+    .groups {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

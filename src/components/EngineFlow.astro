@@ -1,0 +1,276 @@
+---
+// Hero animation: your long video → the spectrum eye → hairlines to each platform.
+// One 5 s loop shared with the pupil: clips arrive as it contracts (0.13),
+// then a dot leaves for each platform in turn and its logo blooms into colour.
+import { renderEye } from '../lib/eye';
+import '../styles/eye.css';
+import { platforms } from '../data/platforms';
+import PlatformLogo from './PlatformLogo.astro';
+
+const D = 5;
+const ID = 'hero';
+const cx = 210;
+const cy = 150;
+const r = 52;
+const ly = [40, 84, 128, 172, 216, 260];
+const lx = 400;
+
+const k = (n: number) => n.toFixed(3);
+const T0 = (i: number) => 0.3 + 0.05 * i; // dot leaves the eye
+const T1 = (i: number) => T0(i) + 0.12; // dot reaches the logo
+
+const along = (path: string, t0: number, t1: number) =>
+  `<animateMotion dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${k(t0)};${k(t1)};1"><mpath href="#${path}"/></animateMotion>`;
+const vis = (t0: number, t1: number) =>
+  `<animate attributeName="opacity" dur="${D}s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;${k(t0)};${k(t0 + 0.01)};${k(t1 - 0.01)};${k(t1)};1"/>`;
+
+// The X brand colour is near-black; on Graphite its dot uses the light ink.
+const dotColor = (c: string) => (c === '#0F1419' ? '#F2F3F5' : c);
+
+const wires = platforms
+  .map((_, i) => `<path id="${ID}-w${i}" d="M${cx + r + 6} ${cy} C330 ${cy} 330 ${ly[i]} 384 ${ly[i]}" fill="none" stroke="#3A3D46" stroke-width=".8" class="hairline"/>`)
+  .join('');
+const dots = platforms
+  .map((p, i) => `<circle class="hairline" r="2.4" fill="${dotColor(p.color)}" opacity="0">${vis(T0(i), T1(i))}${along(`${ID}-w${i}`, T0(i), T1(i))}</circle>`)
+  .join('');
+const inputs = [0, 1]
+  .map((n) => {
+    const t0 = n * 0.04;
+    const t1 = 0.13 + n * 0.01;
+    return `<circle r="2.6" fill="#ffffff" stroke="#6E3AD6" stroke-width="1.2" opacity="0">${vis(t0, t1)}${along(`${ID}-in`, t0, t1)}</circle>`;
+  })
+  .join('');
+const eye = renderEye({ id: ID, cx, cy, r, fibers: 140 });
+
+const bloom = (i: number) => {
+  const t = T1(i);
+  return `0;${k(t)};${k(t + 0.03)};${k(t + 0.16)};${k(t + 0.24)};1`;
+};
+const tipWidth = (tip: string) => tip.length * 5.4 + 18;
+---
+
+<div class="flow-wrap">
+<svg class="engine-flow" viewBox="0 0 440 300" data-engine-flow role="group" aria-label="One long video goes into the Repulsly engine and comes out shaped for each platform">
+  <defs>
+    <linearGradient id={`${ID}-vs`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b2a6b" /><stop offset=".55" stop-color="#1f1a3a" /><stop offset="1" stop-color="#5a1f3f" />
+    </linearGradient>
+    <clipPath id={`${ID}-vc`}><rect x="0" y="96" width="124" height="70" rx="7" /></clipPath>
+    <filter id={`${ID}-gr`}>
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope=".55" /></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <path id={`${ID}-in`} d={`M98 150 L${cx} ${cy}`} stroke="#3A3D46" stroke-width=".8" fill="none" class="hairline" />
+  <Fragment set:html={wires} />
+  <g class="eye-hit" tabindex="0" role="img" aria-label="Repulsly engine">
+    <g class="eye" set:html={eye} />
+    <circle cx={cx} cy={cy} r={r + 6} fill="transparent" />
+    <g class="eye-tip" aria-hidden="true">
+      <rect x={cx - 50} y={cy - r - 32} width="100" height="20" rx="10" fill="#F2F3F5" />
+      <path d={`M${cx - 4} ${cy - r - 12} l4 4 4 -4z`} fill="#F2F3F5" />
+      <text x={cx} y={cy - r - 18.4} text-anchor="middle" font-size="9.5" font-weight="600" fill="#17181C" font-family="Inter Variable, system-ui, sans-serif">Repulsly engine</text>
+    </g>
+  </g>
+
+  <!-- Unnamed video player -->
+  <g class="player" transform="translate(0 114) scale(.8) translate(0 -96)" aria-hidden="true">
+    <rect x="0" y="96" width="124" height="96" rx="7" fill="#0f0f0f" stroke="#33363E" />
+    <g clip-path={`url(#${ID}-vc)`}>
+      <rect x="0" y="96" width="124" height="70" fill={`url(#${ID}-vs)`} />
+      <ellipse cx="88" cy="112" rx="40" ry="16" fill="#fff" opacity=".07" />
+      <circle cx="62" cy="126" r="9" fill="#2a2440" />
+      <path d="M44 166 Q46 138 62 137 Q78 138 80 166Z" fill="#2a2440" />
+      <rect x="34" y="152" width="56" height="3" rx="1.5" fill="#fff" opacity=".85" />
+      <rect x="42" y="157.5" width="40" height="3" rx="1.5" fill="#fff" opacity=".85" />
+    </g>
+    <rect x="5" y="170" width="114" height="2.4" rx="1.2" fill="#fff" fill-opacity=".25" />
+    <rect x="5" y="170" width="70" height="2.4" rx="1.2" fill="#fff" fill-opacity=".35" />
+    <rect x="5" y="170" width="34" height="2.4" rx="1.2" fill="#FF0000">
+      <animate attributeName="width" values="8;114" dur={`${D * 3}s`} repeatCount="indefinite" />
+    </rect>
+    <circle cx="39" cy="171.2" r="3" fill="#FF0000">
+      <animate attributeName="cx" values="13;119" dur={`${D * 3}s`} repeatCount="indefinite" />
+    </circle>
+    <g fill="#fff">
+      <path d="M8 177.5 l5 3.2 -5 3.2z" />
+      <path d="M17 177.5 l4 3.2 -4 3.2z M21.5 177.5 h1.2 v6.4 h-1.2z" />
+      <path d="M27 179.4 h2 l2.6 -2 v7 l-2.6 -2 h-2z" />
+      <path d="M33 178.6 q1.6 2.1 0 4.2" stroke="#fff" stroke-width=".8" fill="none" />
+      <text x="38" y="182.8" font-size="5.4" font-family="Inter Variable, system-ui, sans-serif">12:04 / 42:18</text>
+      <rect x="86" y="177.6" width="7" height="5.4" rx="1" fill="none" stroke="#fff" stroke-width=".8" />
+      <text x="89.5" y="181.8" font-size="3.4" text-anchor="middle" font-family="Inter Variable, system-ui, sans-serif">CC</text>
+      <circle cx="101" cy="180.3" r="2.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.2 .9" />
+      <path d="M109 178 v-1.4 h2.4 M116 176.6 h2.4 v1.4 M118.4 182.6 v1.4 h-2.4 M111.4 184 h-2.4 v-1.4" stroke="#fff" stroke-width=".9" fill="none" />
+    </g>
+    <text x="62" y="208" text-anchor="middle" class="mono" font-size="9" fill="#A2A6B2">your long video</text>
+  </g>
+
+  <Fragment set:html={inputs + dots} />
+
+  {
+    platforms.map((p, i) => {
+      const y = ly[i];
+      const tw = tipWidth(p.tip);
+      return (
+        <g class="plat" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
+          <circle cx={lx} cy={y} r="15" fill="transparent" />
+          <g filter={`url(#${ID}-gr)`} transform={`translate(${lx - 8} ${y - 8})`}>
+            <PlatformLogo platform={p.key} size={16} />
+          </g>
+          <g opacity="0" transform={`translate(${lx - 8} ${y - 8})`}>
+            <PlatformLogo platform={p.key} size={16} />
+            <animate attributeName="opacity" dur={`${D}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={bloom(i)} />
+          </g>
+          <g class="hov" transform={`translate(${lx - 8} ${y - 8})`}>
+            <PlatformLogo platform={p.key} size={16} />
+          </g>
+          <g class="tip" aria-hidden="true">
+            <rect x={(388 - tw).toFixed(1)} y={y - 9} width={tw.toFixed(1)} height="18" rx="9" fill="#F2F3F5" />
+            <text x={(388 - tw / 2).toFixed(1)} y={y + 3.4} text-anchor="middle" font-size="9" font-weight="600" fill="#17181C" font-family="Inter Variable, system-ui, sans-serif">{p.tip}</text>
+            <path d={`M388 ${y - 3} l4 3 -4 3z`} fill="#F2F3F5" />
+          </g>
+        </g>
+      );
+    })
+  }
+</svg>
+<div class="plat-row" role="list" aria-label="Where your content goes">
+  {
+    platforms.map((p) => (
+      <div role="listitem">
+        <span class="plat plat-chip" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
+          <PlatformLogo platform={p.key} size={22} />
+          <span class="chip-tip" aria-hidden="true">{p.tip}</span>
+        </span>
+      </div>
+    ))
+  }
+</div>
+</div>
+
+<style>
+  .flow-wrap {
+    position: relative;
+  }
+  .plat-row {
+    display: none;
+  }
+  .engine-flow {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .eye-hit {
+    cursor: pointer;
+    outline: none;
+  }
+  .eye-tip {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .eye-hit:hover .eye-tip,
+  .eye-hit:focus-visible .eye-tip {
+    opacity: 1;
+    transform: none;
+  }
+  .plat {
+    cursor: pointer;
+    outline: none;
+  }
+  .plat .hov,
+  .plat .tip {
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .plat .tip {
+    transform: translateX(4px);
+  }
+  .plat:hover .hov,
+  .plat:focus-visible .hov {
+    opacity: 1;
+  }
+  .plat:hover .tip,
+  .plat:focus-visible .tip {
+    opacity: 1;
+    transform: none;
+  }
+  .plat:focus-visible circle:first-child {
+    stroke: var(--color-ring);
+    stroke-width: 1.5;
+  }
+
+  /* Phone: crop to player + eye; the platforms become a tappable row. */
+  @media (max-width: 720px) {
+    .flow-wrap {
+      overflow: hidden;
+    }
+    .engine-flow {
+      width: 163%;
+    }
+    .engine-flow :global(.hairline),
+    .engine-flow .plat {
+      display: none;
+    }
+    .plat-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      list-style: none;
+      margin: var(--space-3) 0 0;
+      padding: 0;
+    }
+    .plat-chip {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .plat-chip :global(svg) {
+      filter: grayscale(1);
+      opacity: 0.6;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .chip-tip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      background: var(--color-light, #f2f3f5);
+      color: #17181c;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .plat-chip:hover :global(svg),
+    .plat-chip:focus :global(svg) {
+      filter: none;
+      opacity: 1;
+    }
+    .plat-chip:hover .chip-tip,
+    .plat-chip:focus .chip-tip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .plat-chip:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+  }
+</style>

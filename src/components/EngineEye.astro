@@ -1,0 +1,27 @@
+---
+import { renderEye } from '../lib/eye';
+import '../styles/eye.css';
+
+interface Props {
+  id: string;
+  size?: number;
+  animated?: boolean;
+  fibers?: number;
+  class?: string;
+}
+
+const { id, size = 320, animated = true, fibers = 140, class: className } = Astro.props;
+// Leave room for the mist around the iris.
+const r = size * 0.3;
+const svg = renderEye({ id, cx: size / 2, cy: size / 2, r, fibers, animated });
+---
+
+<svg
+  class:list={['engine-eye', className]}
+  viewBox={`0 0 ${size} ${size}`}
+  data-engine-eye
+  role="img"
+  aria-label="Repulsly engine"
+  set:html={svg}
+/>
+

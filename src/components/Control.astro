@@ -1,0 +1,42 @@
+---
+import { control } from '../data/site';
+import ControlCalendar from './ControlCalendar.astro';
+---
+
+<section id="control" class="section" aria-labelledby="control-title">
+  <div class="container">
+    <div class="panel" data-reveal>
+      <div class="copy">
+        <span class="eyebrow">{control.eyebrow}</span>
+        <h2 id="control-title">{control.title}</h2>
+        <p>{control.body}</p>
+      </div>
+      <div class="calendar" aria-hidden="true">
+        <ControlCalendar />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  h2 {
+    margin-top: var(--space-4);
+  }
+  p {
+    margin-top: var(--space-4);
+    max-width: 36rem;
+    font-size: var(--text-lg);
+    color: var(--color-muted-foreground);
+  }
+  @media (max-width: 820px) {
+    .panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

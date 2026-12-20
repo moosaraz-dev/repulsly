@@ -3,32 +3,40 @@
     {
       "icon": "video",
       "title": "Professional shorts",
-      "body": "Captioned vertical clips of your best moments, each under about a minute.",
+      "body": "Captioned vertical clips of your best moments, each under a minute.",
       "detail": "Facebook Reels, Instagram Reels, YouTube Shorts"
     },
     {
       "icon": "layers",
       "title": "Carousels",
-      "body": "Swipeable slides that teach one idea, written in your own first person.",
+      "body": "Swipeable slides that teach one idea, in your own first person.",
       "detail": "Instagram, Facebook, LinkedIn"
     },
     {
       "icon": "message",
-      "title": "X posts",
-      "body": "Threads, short standalone posts, quote graphics and clips. Links go in a reply, so the main post keeps its reach.",
-      "detail": "X (Twitter)"
+      "title": "X threads and posts",
+      "body": "Threads, standalone posts, quote graphics and clips.",
+      "detail": "X"
     },
     {
       "icon": "briefcase",
       "title": "LinkedIn posts",
-      "body": "Thoughtful written posts built from what you said, for the people who do business with you.",
+      "body": "Written posts built from what you said, for the people who do business with you.",
       "detail": "LinkedIn"
+    },
+    {
+      "icon": "play",
+      "title": "Stories, on us",
+      "body": "Quick story posts to keep you in front of people between videos. Included with every plan.",
+      "detail": "Instagram, Facebook"
     },
     {
       "icon": "file",
       "title": "Blog posts",
-      "body": "Full articles from your video, so your website keeps growing and gets found in search.",
+      "body": "Full articles from your video, so your website gets found in search.",
       "detail": "For clients with a website"
     }
-  ]
+  ],
+  "ctaTitle": "Want to see yours?",
+  "ctaBody": "Send us a link to one of your videos and we’ll make a free sample from it. No card, no commitment."
 }

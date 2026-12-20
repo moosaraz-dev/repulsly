@@ -3,17 +3,17 @@
     {
       "icon": "church",
       "title": "Pastors and ministry leaders",
-      "body": "Your sermon reaches the room on Sunday. Short clips carry it to people through the week."
+      "body": "Your sermon reaches the room on Sunday. Short clips carry it to people all week."
     },
     {
       "icon": "home",
       "title": "Real estate agents",
-      "body": "Turn one market update or property tour into a week of posts that keep you top of mind."
+      "body": "Every tour and market update becomes a week of posts that keep you top of mind, without you opening a scheduler."
     },
     {
       "icon": "compass",
       "title": "Coaches",
-      "body": "Your sessions and talks are full of advice. We turn it into posts people save and share."
+      "body": "Your sessions are full of advice. We turn them into posts people save and share."
     },
     {
       "icon": "mic",
@@ -25,5 +25,6 @@
       "title": "Small business owners",
       "body": "Explain what you do once on camera, and let that video work for you on every platform."
     }
-  ]
+  ],
+  "title": "For people who already have something worth saying."
 }

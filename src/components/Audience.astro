@@ -1,5 +1,5 @@
 ---
-import { audiences } from '../data/site';
+import { audiences, audienceTitle } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">Who it's for</span>
-      <h2 id="audience-title">For people who already have something worth saying.</h2>
+      <h2 id="audience-title">{audienceTitle}</h2>
     </div>
     <ul class="list">
       {audiences.map((a, i) => (

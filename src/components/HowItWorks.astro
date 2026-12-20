@@ -1,73 +1,161 @@
 ---
-import { steps } from '../data/site';
+import { howItWorks } from '../data/site';
+import StepAnim from './StepAnim.astro';
+import '../styles/eye.css';
+
+// Engine stages, in order. Labels are part of the design, not CMS copy.
+const labels = ['CONNECT', 'DETECT', 'RESHAPE', 'REACH'];
+const kinds = ['connect', 'detect', 'reshape', 'reach'] as const;
+// Spectrum hairline under each step, in platform order.
+const hues = ['#1877F2', '#DD2A7B', '#FF0000', '#0A66C2'];
 ---
 
-<section id="how-it-works" class="section" aria-labelledby="how-title">
+<section id="how-it-works" class="section section-alt" aria-labelledby="how-title">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">How it works</span>
-      <h2 id="how-title">Record once. We handle the rest.</h2>
+      <h2 id="how-title">{howItWorks.heading}</h2>
     </div>
-    <ol class="steps">
-      {steps.map((step, i) => (
-        <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
-          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{step.title}</h3>
-          <p>{step.body}</p>
-        </li>
-      ))}
+    <ol class="pipeline">
+      {
+        howItWorks.steps.map((step, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms;--hue:${hues[i % hues.length]}`}>
+            <div class="node-row" aria-hidden="true">
+              <span class="node"><StepAnim kind={kinds[i % kinds.length]} /></span>
+              <span class="label"><span class="num">{String(i + 1).padStart(2, '0')}</span> {labels[i] ?? 'STEP'}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <span class="hue" aria-hidden="true" />
+          </li>
+        ))
+      }
     </ol>
+    {howItWorks.loop && (
+      <p class="loop" data-reveal>
+        <span class="loop-icon" aria-hidden="true">↻</span>
+        {howItWorks.loop}
+      </p>
+    )}
   </div>
 </section>
 
 <style>
-  .steps {
+  .pipeline {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-5);
-    counter-reset: step;
+  }
+  /* The engine line the nodes sit on. */
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent), rgb(165 180 252 / 0.15));
   }
   li {
     position: relative;
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border-strong);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--space-5);
   }
-  li::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 2.5rem;
-    height: 2px;
-    background: var(--color-accent);
+  .node-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .node {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    background: var(--color-background);
+    box-shadow: 0 0 0 6px var(--color-surface-alt), 0 0 24px -6px rgb(165 180 252 / 0.45);
   }
   .num {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 2.25rem;
-    line-height: 1;
     color: var(--color-accent);
-    font-variant-numeric: lining-nums;
+    font-weight: 600;
+  }
+  .label {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-background);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    color: var(--color-muted-foreground);
   }
   h3 {
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
   }
   p {
     margin-top: var(--space-2);
     color: var(--color-muted-foreground);
   }
-  @media (max-width: 960px) {
-    .steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: var(--space-7);
-    }
+  .hue {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-top: auto;
+    padding-top: 0;
+    border-radius: 2px;
+    background: var(--hue);
+    transform: translateY(var(--space-4));
   }
-  @media (max-width: 540px) {
-    .steps {
+  .loop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+    color: var(--color-muted-foreground);
+  }
+  .loop-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-accent);
+    font-size: 1.125rem;
+  }
+  @media (max-width: 720px) {
+    .pipeline {
       grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding-left: 0;
+    }
+    .pipeline::before {
+      top: 0;
+      bottom: 0;
+      left: calc(2rem - 1px);
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, var(--color-accent), rgb(165 180 252 / 0.15));
+    }
+    li {
+      padding-left: 5.25rem;
+    }
+    .node-row {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .label {
+      display: none;
+    }
+    h3 {
+      margin-top: 1.25rem;
     }
   }
 </style>

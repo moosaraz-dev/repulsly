@@ -1,18 +1,18 @@
 ---
 import { hero, cta, mailto } from '../data/site';
 import Icon from './Icon.astro';
+import EngineFlow from './EngineFlow.astro';
+
+const [first, ...rest] = hero.tagline.split(/(?<=\.)\s+/);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
+  <div class="container hero-grid">
     <div class="copy">
       <span class="eyebrow">{hero.eyebrow}</span>
       <h1 id="hero-title">
-        {
-          hero.tagline
-            .split(/(?<=\.)\s+/)
-            .map((line) => <span class="line-break">{line} </span>)
-        }
+        <span class="line">{first}</span>{' '}
+        {rest.length > 0 && <span class="line accent">{rest.join(' ')}</span>}
       </h1>
       <p class="subhead">{hero.subhead}</p>
       <div class="actions">
@@ -20,88 +20,47 @@ import Icon from './Icon.astro';
           {cta.label}
           <Icon name="arrow" />
         </a>
-        <a class="btn btn-secondary btn-lg" href="#how-it-works">See how it works</a>
+        {hero.secondaryLabel && <a class="btn btn-secondary btn-lg" href="#how-it-works">{hero.secondaryLabel}</a>}
       </div>
       <p class="note">{hero.note}</p>
     </div>
-
-    <!-- Diagram: one long video becomes many pieces. Abstract by design. -->
-    <figure class="flow" aria-label="One long video becomes shorts, carousels, posts and articles">
-      <div class="source">
-        <div class="player">
-          <span class="play"><Icon name="play" size={22} /></span>
-          <span class="bar"><span></span></span>
-        </div>
-        <figcaption>Your long video</figcaption>
-      </div>
-
-      <div class="connector" aria-hidden="true">
-        <span></span>
-        <Icon name="arrow" size={18} />
-      </div>
-
-      <ul class="outputs">
-        <li class="tile short" style="--i:0">
-          <div class="frame"><span class="cap"></span><span class="cap s"></span></div>
-          <span class="label">Reels</span>
-        </li>
-        <li class="tile short" style="--i:1">
-          <div class="frame"><span class="cap"></span><span class="cap s"></span></div>
-          <span class="label">Shorts</span>
-        </li>
-        <li class="tile carousel" style="--i:2">
-          <div class="frame">
-            <span class="line w"></span><span class="line"></span><span class="line m"></span>
-            <span class="dots"><i></i><i></i><i></i></span>
-          </div>
-          <span class="label">Carousel</span>
-        </li>
-        <li class="tile post" style="--i:3">
-          <div class="frame">
-            <span class="line"></span><span class="line"></span><span class="line m"></span>
-          </div>
-          <span class="label">X &amp; LinkedIn</span>
-        </li>
-        <li class="tile blog" style="--i:4">
-          <div class="frame">
-            <span class="line w"></span><span class="line"></span><span class="line"></span><span class="line m"></span>
-          </div>
-          <span class="label">Blog</span>
-        </li>
-      </ul>
-    </figure>
+    <div class="visual">
+      <EngineFlow />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) var(--section-y);
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) var(--section-y);
     overflow: hidden;
   }
-  .copy {
-    max-width: 50rem;
-    margin-inline: auto;
-    text-align: center;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    align-items: center;
   }
   h1 {
     font-size: var(--text-3xl);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    line-height: 1.08;
     margin-top: var(--space-4);
   }
-  .line-break {
+  .line {
     display: block;
   }
+  .accent {
+    color: var(--color-accent);
+  }
   .subhead {
-    max-width: 38rem;
-    margin: var(--space-5) auto 0;
+    max-width: 34rem;
+    margin-top: var(--space-5);
     font-size: var(--text-lg);
     color: var(--color-muted-foreground);
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--space-3);
     margin-top: var(--space-6);
   }
@@ -110,218 +69,14 @@ import Icon from './Icon.astro';
     font-size: var(--text-xs);
     color: var(--color-muted-foreground);
   }
-
-  /* Flow diagram */
-  .flow {
-    margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr);
-    align-items: center;
-    gap: var(--space-5);
-    padding: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-  }
-  figcaption,
-  .label {
-    display: block;
-    margin-top: var(--space-3);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    color: var(--color-muted-foreground);
-    text-align: center;
-  }
-  .player {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
-    background:
-      radial-gradient(120% 90% at 30% 20%, #334155 0%, transparent 60%),
-      linear-gradient(160deg, #1e293b, #0f172a);
-    display: grid;
-    place-items: center;
-  }
-  .play {
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.95);
-    color: var(--color-primary);
-    padding-left: 3px;
-  }
-  .play :global(svg) {
-    fill: currentColor;
-  }
-  .bar {
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    bottom: 8%;
-    height: 4px;
-    border-radius: 4px;
-    background: rgb(255 255 255 / 0.25);
-  }
-  .bar span {
-    display: block;
-    width: 38%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-accent);
-  }
-
-  .connector {
-    display: flex;
-    align-items: center;
-    color: var(--color-accent);
-  }
-  .connector span {
-    display: block;
-    width: clamp(1rem, 3vw, 2.5rem);
-    height: 2px;
-    background: repeating-linear-gradient(90deg, var(--color-border-strong) 0 6px, transparent 6px 10px);
-  }
-
-  .outputs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: end;
-    gap: var(--space-3);
-  }
-  .frame {
-    position: relative;
-    border-radius: 10px;
-    border: 1px solid var(--color-border);
-    background: var(--color-background);
-    padding: 10%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    justify-content: flex-end;
-  }
-  .short .frame {
-    aspect-ratio: 9 / 16;
-    background: linear-gradient(180deg, #334155, #0f172a);
-    border-color: transparent;
-    align-items: center;
-    padding-bottom: 18%;
-  }
-  .cap {
-    display: block;
-    width: 80%;
-    height: 6px;
-    border-radius: 3px;
-    background: rgb(255 255 255 / 0.9);
-  }
-  .cap.s {
-    width: 55%;
-    background: #fdba74;
-  }
-  .carousel .frame {
-    aspect-ratio: 4 / 5;
-    justify-content: center;
-    background: var(--color-accent-soft);
-    border-color: #f6d5c3;
-    box-shadow:
-      5px 5px 0 -1px var(--color-surface),
-      5px 5px 0 0 #f6d5c3;
-  }
-  .post .frame {
-    aspect-ratio: 1 / 1;
-    justify-content: flex-start;
-  }
-  .blog .frame {
-    aspect-ratio: 3 / 4;
-    justify-content: flex-start;
-    background: var(--color-surface);
-  }
-  .line {
-    display: block;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--color-border-strong);
-    width: 100%;
-  }
-  .line.w {
-    height: 8px;
-    width: 85%;
-    background: var(--color-secondary);
-    margin-bottom: 4px;
-  }
-  .line.m {
-    width: 60%;
-  }
-  .carousel .line {
-    background: #e9b89c;
-  }
-  .carousel .line.w {
-    background: var(--color-accent);
-  }
-  .dots {
-    display: flex;
-    gap: 3px;
-    justify-content: center;
-    margin-top: 8px;
-  }
-  .dots i {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #e9b89c;
-  }
-  .dots i:first-child {
-    background: var(--color-accent);
-  }
-
-  /* Entrance: tiles fan in one after another */
-  .js .tile {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: tile-in 500ms var(--ease) forwards;
-    animation-delay: calc(300ms + var(--i) * 90ms);
-  }
-  @keyframes tile-in {
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 760px) {
-    .flow {
+  @media (max-width: 900px) {
+    .hero-grid {
       grid-template-columns: 1fr;
-      justify-items: stretch;
     }
-    .source {
-      max-width: 22rem;
+    .visual {
+      max-width: 36rem;
       width: 100%;
       margin-inline: auto;
-    }
-    .connector {
-      justify-content: center;
-      flex-direction: column;
-    }
-    .connector span {
-      width: 2px;
-      height: 1.5rem;
-      background: repeating-linear-gradient(180deg, var(--color-border-strong) 0 6px, transparent 6px 10px);
-    }
-    .connector :global(svg) {
-      transform: rotate(90deg);
-    }
-    .outputs {
-      gap: var(--space-2);
-    }
-  }
-  @media (max-width: 420px) {
-    .outputs {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

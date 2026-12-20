@@ -1,20 +1,22 @@
 {
+  "heading": "Post once. We handle the rest.",
   "steps": [
     {
-      "title": "Send one video",
-      "body": "Share a link to a sermon, a walkthrough, a talk or a podcast episode. Nothing to prepare."
+      "title": "Connect your channels, once.",
+      "body": "Tell us where you post. That’s the only setup you’ll ever do."
     },
     {
-      "title": "We repurpose it",
-      "body": "We find the strongest moments and turn them into captioned shorts, carousels, posts and articles in your voice."
+      "title": "We know when you publish.",
+      "body": "The moment a new video goes live, our system picks it up automatically. No links, no emails, nothing to send."
     },
     {
-      "title": "We publish it",
+      "title": "We turn it into content.",
+      "body": "Repulsly finds the strongest moments and makes captioned shorts, carousels, X threads, LinkedIn posts and stories, all in your voice."
+    },
+    {
+      "title": "We post it everywhere.",
       "body": "Your content goes out across Facebook, Instagram, YouTube, X and LinkedIn."
-    },
-    {
-      "title": "Repeat every month",
-      "body": "Send your next video and keep showing up, without recording anything extra."
     }
-  ]
+  ],
+  "loop": "Next week, upload your next video. We’ll take it from there."
 }

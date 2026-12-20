@@ -1,12 +1,21 @@
 {
+  "title": "Questions, answered plainly.",
   "faqs": [
     {
       "q": "What does the free sample include?",
       "a": "We take one of your existing videos and make real content from it, such as a captioned short or a carousel, so you can judge the quality before you pay anything."
     },
     {
+      "q": "How do you know when I post a new video?",
+      "a": "You connect your channels once. After that, our system picks up each new upload automatically, so you never send us a link or an email."
+    },
+    {
       "q": "What kind of video works best?",
       "a": "Anything long-form where you speak to camera or to an audience: sermons, talks, webinars, property walkthroughs, podcast episodes and coaching sessions."
+    },
+    {
+      "q": "How often should I post?",
+      "a": "We recommend one video a week, which is what works best for growing on YouTube. Post less often and you’ll simply get fewer pieces that month, so there’s no penalty."
     },
     {
       "q": "How long are the shorts?",
@@ -17,12 +26,24 @@
       "a": "No. Carousels and posts are written from what you said in the video, in your own first person, so they sound like you."
     },
     {
-      "q": "Why do links go in a reply on X?",
-      "a": "Posts with links in them tend to be shown to fewer people. Keeping the link in a reply lets the main post travel further."
+      "q": "Can I approve content before it goes live?",
+      "a": "Yes. If you’d rather not have posting fully automated, you’ll get each week’s content to review first. Any edits you want are made before anything goes live."
+    },
+    {
+      "q": "Which platforms do you post to?",
+      "a": "Facebook, Instagram, YouTube, X and LinkedIn. Stories go out on the platforms that support them."
     },
     {
       "q": "Do I get blog posts if I don’t have a website?",
       "a": "Blog posts are only for clients with a website. Without one, your plan focuses on shorts, carousels and social posts."
+    },
+    {
+      "q": "Can I cancel anytime?",
+      "a": "Yes. Plans are month to month. Just let us know before you publish your next video, so we can stop before the next batch of content is made."
+    },
+    {
+      "q": "What if I need something not in the plans?",
+      "a": "Lead magnets, ebooks, audiobooks, websites and more are quoted on request. Tell us what you need."
     }
   ]
 }

@@ -1,8 +1,22 @@
 {
   "title": "Your video took hours. It got one post.",
   "body": [
-    "A sermon, a market update, a coaching session: you planned it, recorded it, edited it and uploaded it. Then it sat in one place.",
-    "Most of the people you want to reach are scrolling Reels, Shorts, X and LinkedIn. They will never click through to a 40-minute video, but they will stop for one good minute of it."
+    "You planned it, recorded it, edited it, uploaded it. Then you spent the rest of the week reposting it by hand, or you didn’t, and it sat there.",
+    "Social media runs on repetition. People remember the voices they see again and again, in short clips, carousels and posts, across every platform. One upload can’t do that on its own.",
+    "That’s where Repulsly comes in. The Repulsly engine repurposes your long video into different kinds of content for YouTube, Instagram, Facebook, LinkedIn and X. Then our team of editors reviews every piece, so what you meant to say doesn’t get lost in translation."
   ],
-  "pullquote": "A video this good deserves to reach people beyond YouTube."
+  "graphic": {
+    "from": "40-minute video",
+    "to": "One post",
+    "tags": [
+      "Reels",
+      "Shorts",
+      "Carousel",
+      "X",
+      "LinkedIn",
+      "Blog"
+    ],
+    "caption": "Everywhere else it could have been."
+  },
+  "pullquote": "You don’t need to make more videos. You need to show up more often."
 }

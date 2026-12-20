@@ -228,6 +228,7 @@ test('copy calls it the Repulsly engine', () => {
   assert.doesNotMatch(decode(html()), /repurposing engine/i);
 });
 
+const problemJson = () => JSON.parse(readFileSync(new URL('../src/data/content/problem.json', import.meta.url), 'utf8'));
 // ---------- Copy doc update ----------
 test('new sections are on the page', () => {
   const h = html();
@@ -243,4 +244,15 @@ test('every plan shows its free stories', () => {
 
 test('quote button asks for a quote', () => {
   assert.match(html(), /href="mailto:hello@repulsly\.com\?subject=Quote%20request[^"]*"[^>]*>\s*Get a quote/);
+});
+
+test('problem graphic is an animated flow under the heading', () => {
+  const h = html();
+  const i = h.indexOf('aria-labelledby="problem-title"');
+  const section = h.slice(i, h.indexOf('</section>', i));
+  const left = section.slice(section.indexOf('id="problem-title"'), section.indexOf('class="body"'));
+  assert.match(left, /<svg[^>]*data-problem-flow/, 'flow sits in the left column');
+  assert.match(left, /<animateMotion/);
+  assert.equal(left.match(/class="ghost"/g)?.length, problemJson().graphic.tags.length);
+  assert.doesNotMatch(section, /class="graphic"/, 'old card removed');
 });

@@ -387,34 +387,27 @@ test('what you get ends with the free sample call to action', () => {
   assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });
 
-// ---------- Custom work: three tiles, each with its own quote button ----------
+// ---------- Custom work: text boxes, one visible quote button ----------
 const customHtml = () => {
   const h = html();
   const a = h.indexOf('<section id="other-services"');
   return h.slice(a, h.indexOf('</section>', a));
 };
 
-test('custom work is three animated tiles, each with a quote button for its group', () => {
+test('custom work has one quote button, beside the heading, before the boxes', () => {
   const s = customHtml();
-  const tiles = s.split('<li class="tile"').slice(1);
-  assert.equal(tiles.length, 3);
-  const kinds = [];
-  for (const t of tiles) {
-    const title = t.match(/<h3[^>]*>([^<]+)<\/h3>/)[1];
-    kinds.push(t.match(/data-custom-anim="([a-z]+)"/)[1]);
-    assert.match(t, /<svg[^>]*data-custom-anim[\s\S]*?<animate/, `${title} moves`);
-    assert.match(t, /data-still-time="[\d.]+"/);
-    const subject = encodeURIComponent(`Quote request: ${title}`);
-    assert.ok(t.includes(`subject=${subject}`), `${title} quote button`);
-  }
-  assert.deepEqual(kinds, ['grow', 'publish', 'more']);
+  const quotes = [...s.matchAll(/href="mailto:[^"]*subject=Quote%20request[&"]/g)];
+  assert.equal(quotes.length, 1, 'a single call to action');
+  const btn = s.indexOf('subject=Quote%20request');
+  assert.ok(btn < s.indexOf('<div class="groups'), 'button comes before the boxes');
+  assert.match(s, /<a class="btn btn-primary[^"]*" href="mailto:[^"]*subject=Quote%20request[&"]/);
 });
 
-test('custom work tiles list service names and keep descriptions for screen readers', () => {
+test('custom work shows the service boxes with descriptions, no animation', () => {
   const s = customHtml();
-  assert.match(s, /Lead magnets · Newsletters · Email sequences · Website design/);
-  assert.match(s, /class="sr-only"[^>]*>[\s\S]*Workbooks, checklists and guides/);
-  assert.match(readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8'), /\[data-custom-anim\]/);
+  assert.equal(s.split('<div class="group"').length - 1, 3);
+  assert.match(s, /<strong[^>]*>Lead magnets<\/strong>\s*<span[^>]*>Workbooks, checklists and guides/);
+  assert.doesNotMatch(s, /<svg[^>]*data-custom-anim/);
 });
 
 // ---------- Pricing: the price is the button ----------

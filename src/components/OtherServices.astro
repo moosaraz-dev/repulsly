@@ -1,107 +1,99 @@
 ---
 import { otherServices, quote, mailto } from '../data/site';
 import Icon from './Icon.astro';
-import CustomAnim from './CustomAnim.astro';
-
-// One animation per tile, in order; extra groups reuse them.
-const kinds = ['grow', 'publish', 'more'] as const;
 ---
 
 <section id="other-services" class="section section-alt" aria-labelledby="other-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <span class="eyebrow">{otherServices.eyebrow}</span>
-      <h2 id="other-title">{otherServices.title}</h2>
-      <p>{otherServices.body}</p>
+    <div class="head" data-reveal>
+      <div class="section-head">
+        <span class="eyebrow">{otherServices.eyebrow}</span>
+        <h2 id="other-title">{otherServices.title}</h2>
+        <p>{otherServices.body}</p>
+      </div>
+      <a class="btn btn-primary btn-lg quote" href={mailto(quote.subject, quote.body)}>
+        {quote.label}
+        <Icon name="arrow" />
+      </a>
     </div>
-    <ul class="tiles">
+    <div class="groups">
       {
         otherServices.groups.map((g, i) => (
-          <li class="tile" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-            <div class="stage">
-              <CustomAnim kind={kinds[i % kinds.length]} />
-            </div>
+          <div class="group" data-reveal style={`--reveal-delay:${i * 80}ms`}>
             <h3>{g.title}</h3>
-            <p class="names">{g.items.map((item) => item.title).join(' · ')}</p>
-            <ul class="sr-only">
+            <ul>
               {g.items.map((item) => (
                 <li>
-                  {item.title}: {item.body}
+                  <strong>{item.title}</strong>
+                  <span>{item.body}</span>
                 </li>
               ))}
             </ul>
-            <a class="btn btn-secondary quote" href={mailto(`${quote.subject}: ${g.title}`, quote.body)}>
-              {quote.label}
-              <Icon name="arrow" />
-            </a>
-          </li>
+          </div>
         ))
       }
-    </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  .tiles {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .groups {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
   }
-  .tile {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-5);
-    background: var(--color-surface);
+  .group {
+    padding: var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    overflow: hidden;
-    transition: border-color var(--dur) var(--ease);
-  }
-  .tile::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, #0a66c2, #7c3aed, #dd2a7b, #f77737, #ff0000);
-    opacity: 0.6;
-  }
-  .tile:hover {
-    border-color: var(--color-border-strong);
-  }
-  .stage {
-    margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) 0;
-    padding: var(--space-4) var(--space-5);
-    background: radial-gradient(70% 90% at 50% 50%, rgba(124, 58, 237, 0.08), transparent 70%), #1d1f24;
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
   h3 {
-    margin-top: var(--space-5);
-    font-size: var(--text-lg);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
   }
-  .names {
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-5);
+  ul {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  li {
+    display: grid;
+    gap: var(--space-1);
+  }
+  strong {
+    font-weight: 600;
+  }
+  li span {
     font-size: var(--text-sm);
     color: var(--color-muted-foreground);
   }
-  .quote {
-    margin-top: auto;
-    align-self: flex-start;
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-7);
   }
-  .quote:hover {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: var(--color-on-primary);
+  .head .section-head {
+    margin-bottom: 0;
+  }
+  .quote {
+    flex-shrink: 0;
   }
   @media (max-width: 900px) {
-    .tiles {
+    .groups {
       grid-template-columns: 1fr;
-      max-width: 28rem;
-      margin-inline: auto;
+    }
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

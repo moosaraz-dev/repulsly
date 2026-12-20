@@ -256,3 +256,12 @@ test('problem graphic is an animated flow under the heading', () => {
   assert.equal(left.match(/class="ghost"/g)?.length, problemJson().graphic.tags.length);
   assert.doesNotMatch(section, /class="graphic"/, 'old card removed');
 });
+
+test('problem flow stresses the missed places, not the one post', () => {
+  const h = html();
+  const f = h.slice(h.indexOf('data-problem-flow'), h.indexOf('</figure>', h.indexOf('data-problem-flow')));
+  const n = problemJson().graphic.tags.length;
+  assert.equal(f.match(/keyPoints="0;0;\.55;\.55"/g)?.length, n, 'one stalled dot per missed place');
+  assert.doesNotMatch(f, /attributeName="stroke-opacity"/, 'one post never flashes');
+  assert.match(f, /class="one-post"[^>]*filter=/, 'one post is muted');
+});

@@ -38,14 +38,16 @@ const svg = renderEye({ id, cx: size / 2, cy: size / 2, r, fibers, animated });
     80%, 100% { transform: scale(1); }
   }
   [data-engine-eye] { display: block; width: 100%; height: auto; overflow: visible; }
-  [data-engine-eye] .vein { animation: eye-vein linear infinite; }
-  [data-engine-eye] .breathe { animation: eye-breathe 5s ease-in-out infinite; }
-  [data-engine-eye] .iris-turn { animation: eye-spin 90s linear infinite; }
-  [data-engine-eye] .iris-flex { animation: eye-flex 5s infinite; }
+  :is([data-engine-eye], [data-engine-flow]) .vein { animation: eye-vein linear infinite; }
+  :is([data-engine-eye], [data-engine-flow]) .breathe { animation: eye-breathe 5s ease-in-out infinite; }
+  :is([data-engine-eye], [data-engine-flow]) .iris-turn { animation: eye-spin 90s linear infinite; }
+  :is([data-engine-eye], [data-engine-flow]) .iris-flex { animation: eye-flex 5s infinite; }
+  [data-engine-eye].is-paused *,
+  [data-engine-flow].is-paused * { animation-play-state: paused !important; }
   @media (prefers-reduced-motion: reduce) {
-    [data-engine-eye] .vein,
-    [data-engine-eye] .breathe,
-    [data-engine-eye] .iris-turn,
-    [data-engine-eye] .iris-flex { animation: none; }
+    :is([data-engine-eye], [data-engine-flow]) .vein,
+    :is([data-engine-eye], [data-engine-flow]) .breathe,
+    :is([data-engine-eye], [data-engine-flow]) .iris-turn,
+    :is([data-engine-eye], [data-engine-flow]) .iris-flex { animation: none; }
   }
 </style>

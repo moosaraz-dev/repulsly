@@ -63,3 +63,11 @@ under the repo's **Actions** tab.
 
 The custom domain is set in `public/CNAME` and in the repo's
 **Settings > Pages**. DNS for repulsly.com is managed at Namecheap.
+
+## Design notes (engine redesign)
+
+- **Hero:** the eyebrow, headline, subhead and note come from *Hero* in the CMS. The second sentence of the headline is shown in soft indigo.
+- **How it works:** the section heading and the four steps come from *How it works* in the CMS. If the heading is left blank, the page shows "Record once. The engine handles the rest."
+- **The eye and the platform animation** are drawn in code (`src/lib/eye.ts`, `src/components/EngineFlow.astro`). The platform labels (Reels, Shorts, Threads…) live in `src/data/platforms.ts`.
+- **Logos:** Facebook, Instagram, YouTube and X use the official marks from the `simple-icons` package. LinkedIn's "in" mark and the blog globe are drawn in `src/components/PlatformLogo.astro`.
+- **Motion:** animations pause when off screen and stay still for visitors who turn on "reduce motion".

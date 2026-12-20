@@ -57,5 +57,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
         els.forEach((el) => io.observe(el));
       }
     </script>
+    <script>
+      // Engine motion: pause SMIL + CSS animation when off screen or when the
+      // visitor prefers reduced motion (then it stays on its first frame).
+      const engines = document.querySelectorAll<SVGSVGElement>('[data-engine-flow], [data-engine-eye]');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const setPaused = (svg: SVGSVGElement, paused: boolean) => {
+        if (paused) svg.pauseAnimations();
+        else svg.unpauseAnimations();
+        svg.classList.toggle('is-paused', paused);
+      };
+      if (still) {
+        engines.forEach((svg) => {
+          svg.setCurrentTime(0);
+          setPaused(svg, true);
+        });
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) setPaused(e.target as SVGSVGElement, !e.isIntersecting);
+        });
+        engines.forEach((svg) => io.observe(svg));
+      }
+    </script>
   </body>
 </html>

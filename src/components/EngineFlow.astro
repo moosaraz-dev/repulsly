@@ -27,10 +27,10 @@ const vis = (t0: number, t1: number) =>
 const dotColor = (c: string) => (c === '#0F1419' ? '#F2F3F5' : c);
 
 const wires = platforms
-  .map((_, i) => `<path id="${ID}-w${i}" d="M${cx + r + 6} ${cy} C330 ${cy} 330 ${ly[i]} 384 ${ly[i]}" fill="none" stroke="#3A3D46" stroke-width=".8"/>`)
+  .map((_, i) => `<path id="${ID}-w${i}" d="M${cx + r + 6} ${cy} C330 ${cy} 330 ${ly[i]} 384 ${ly[i]}" fill="none" stroke="#3A3D46" stroke-width=".8" class="hairline"/>`)
   .join('');
 const dots = platforms
-  .map((p, i) => `<circle r="2.4" fill="${dotColor(p.color)}" opacity="0">${vis(T0(i), T1(i))}${along(`${ID}-w${i}`, T0(i), T1(i))}</circle>`)
+  .map((p, i) => `<circle class="hairline" r="2.4" fill="${dotColor(p.color)}" opacity="0">${vis(T0(i), T1(i))}${along(`${ID}-w${i}`, T0(i), T1(i))}</circle>`)
   .join('');
 const inputs = [0, 1]
   .map((n) => {
@@ -48,6 +48,7 @@ const bloom = (i: number) => {
 const tipWidth = (tip: string) => tip.length * 5.4 + 18;
 ---
 
+<div class="flow-wrap">
 <svg class="engine-flow" viewBox="0 0 440 300" data-engine-flow role="group" aria-label="One long video goes into the Repulsly engine and comes out shaped for each platform">
   <defs>
     <linearGradient id={`${ID}-vs`} x1="0" y1="0" x2="1" y2="1">
@@ -60,7 +61,7 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     </filter>
   </defs>
 
-  <path id={`${ID}-in`} d={`M98 150 L${cx} ${cy}`} stroke="#3A3D46" stroke-width=".8" fill="none" />
+  <path id={`${ID}-in`} d={`M98 150 L${cx} ${cy}`} stroke="#3A3D46" stroke-width=".8" fill="none" class="hairline" />
   <Fragment set:html={wires} />
   <g class="eye" set:html={eye} />
 
@@ -126,8 +127,25 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
     })
   }
 </svg>
+<ul class="plat-row" aria-label="Where your content goes">
+  {
+    platforms.map((p) => (
+      <li class="plat plat-chip" tabindex="0" role="img" aria-label={`${p.name}: ${p.tip}`}>
+        <PlatformLogo platform={p.key} size={22} />
+        <span class="chip-tip" aria-hidden="true">{p.tip}</span>
+      </li>
+    ))
+  }
+</ul>
+</div>
 
 <style>
+  .flow-wrap {
+    position: relative;
+  }
+  .plat-row {
+    display: none;
+  }
   .engine-flow {
     display: block;
     width: 100%;
@@ -161,5 +179,73 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
   .plat:focus-visible circle:first-child {
     stroke: var(--color-ring);
     stroke-width: 1.5;
+  }
+
+  /* Phone: crop to player + eye; the platforms become a tappable row. */
+  @media (max-width: 720px) {
+    .flow-wrap {
+      overflow: hidden;
+    }
+    .engine-flow {
+      width: 163%;
+    }
+    .engine-flow :global(.hairline),
+    .engine-flow .plat {
+      display: none;
+    }
+    .plat-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      list-style: none;
+      margin: var(--space-3) 0 0;
+      padding: 0;
+    }
+    .plat-chip {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .plat-chip :global(svg) {
+      filter: grayscale(1);
+      opacity: 0.6;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .chip-tip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      background: var(--color-light, #f2f3f5);
+      color: #17181c;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .plat-chip:hover :global(svg),
+    .plat-chip:focus :global(svg) {
+      filter: none;
+      opacity: 1;
+    }
+    .plat-chip:hover .chip-tip,
+    .plat-chip:focus .chip-tip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .plat-chip:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
   }
 </style>

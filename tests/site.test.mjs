@@ -151,3 +151,52 @@ test('growth plan highlighted', () => {
   assert.match(growth[1], /\bfeatured\b/);
   for (const m of cards) if (m[2].trim() !== 'Growth') assert.doesNotMatch(m[1], /\bfeatured\b/);
 });
+
+// ---------- Motion, phone, weight (Task 7) ----------
+const mediaBlocks = (c, query) => {
+  const out = [];
+  let i = 0;
+  while ((i = c.indexOf(query, i)) !== -1) {
+    let j = c.indexOf('{', i) + 1, depth = 1;
+    const start = j;
+    while (depth && j < c.length) { if (c[j] === '{') depth++; else if (c[j] === '}') depth--; j++; }
+    out.push(c.slice(start, j - 1));
+    i = j;
+  }
+  return out.join('\n');
+};
+
+test('reduced motion stops the engine', () => {
+  const block = mediaBlocks(css(), 'prefers-reduced-motion');
+  for (const cls of ['.vein', '.iris-turn', '.iris-flex']) assert.ok(block.includes(cls), cls);
+  assert.match(block, /animation:\s*none/);
+});
+
+test('offscreen pause hook', () => {
+  const scripts = [...html().matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') + assets('.js');
+  assert.match(scripts, /pauseAnimations/);
+  assert.match(scripts, /data-engine-flow/);
+});
+
+test('phone layout', () => {
+  // Astro's CSS minifier may rewrite `max-width: 720px` as `width<=720px`.
+  const c = css().replace(/\s+/g, '');
+  const block = mediaBlocks(c, 'max-width:720px') + mediaBlocks(c, 'width<=720px');
+  assert.match(block, /\.hairline[^{]*\{[^}]*display:none/);
+  assert.match(block, /\.plat-row[^{]*\{[^}]*display:flex/);
+  assert.equal(html().match(/class="plat plat-chip"/g)?.length, 6);
+});
+
+test('page weight', () => {
+  const size = (u) => readFileSync(u).length;
+  let total = size(new URL('index.html', dist));
+  const dir = new URL('_astro/', dist);
+  for (const f of readdirSync(dir)) if (/\.(css|js)$/.test(f)) total += size(new URL(f, dir));
+  assert.ok(total < 250000, `page weight ${total} bytes`);
+});
+
+test('hero eye animations apply to the flow svg', () => {
+  const c = css().replace(/\s+/g, '');
+  for (const cls of ['vein', 'iris-turn', 'iris-flex', 'breathe'])
+    assert.match(c, new RegExp(`\\[data-engine-flow\\][^{]*\\.${cls}[^{]*\\{[^}]*animation:`), cls);
+});

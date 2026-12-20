@@ -1,5 +1,5 @@
 ---
-import { services, servicesCta, cta, mailto } from '../data/site';
+import { services, servicesCta, cta } from '../data/site';
 import ServiceAnim from './ServiceAnim.astro';
 import { platforms } from '../data/platforms';
 
@@ -48,7 +48,7 @@ const kindFor = {
         <h3>{servicesCta.title}</h3>
         <p>{servicesCta.body}</p>
       </div>
-      <a class="btn btn-primary btn-lg" href={mailto()}>{cta.label}</a>
+      <a class="btn btn-primary btn-lg" href="#contact">{cta.label}</a>
     </div>
   </div>
 </section>

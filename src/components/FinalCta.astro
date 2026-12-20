@@ -1,22 +1,15 @@
 ---
-import { finalCta, cta, mailto, site } from '../data/site';
-import Icon from './Icon.astro';
+import { finalCta, site } from '../data/site';
 import EngineEye from './EngineEye.astro';
 ---
 
-<section class="section" aria-labelledby="final-title">
+<section id="contact" class="section" aria-labelledby="final-title">
   <div class="container">
     <div class="panel" data-reveal>
       <div class="copy">
         <h2 id="final-title">{finalCta.title}</h2>
         <p>{finalCta.body}</p>
-        <a class="btn btn-primary btn-lg" href={mailto()}>
-          {cta.label}
-          <Icon name="arrow" />
-        </a>
-        <p class="alt">
-          Or email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-        </p>
+        <a class="email" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
       </div>
       <div class="eye" aria-hidden="true">
         <EngineEye id="cta-eye" size={160} animated={false} />
@@ -50,13 +43,24 @@ import EngineEye from './EngineEye.astro';
     color: var(--color-muted-foreground);
     font-size: var(--text-lg);
   }
-  .alt {
-    margin: var(--space-5) 0 0;
-    font-size: var(--text-sm);
-  }
-  .alt a {
+  /* The address itself is the call to action: large, tappable, easy to copy. */
+  .email {
+    display: inline-block;
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--color-foreground);
-    text-underline-offset: 3px;
+    text-decoration: underline;
+    text-decoration-color: rgb(165 180 252 / 0.5);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    overflow-wrap: anywhere;
+    user-select: all;
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+  .email:hover,
+  .email:focus-visible {
+    text-decoration-color: var(--color-accent);
   }
   .eye {
     width: clamp(9rem, 6rem + 8vw, 14rem);

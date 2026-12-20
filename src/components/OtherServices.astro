@@ -1,5 +1,5 @@
 ---
-import { otherServices, quote, mailto } from '../data/site';
+import { otherServices, quote } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
         <h2 id="other-title">{otherServices.title}</h2>
         <p>{otherServices.body}</p>
       </div>
-      <a class="btn btn-primary btn-lg quote" href={mailto(quote.subject, quote.body)}>
+      <a class="btn btn-primary btn-lg quote" href="#contact">
         {quote.label}
         <Icon name="arrow" />
       </a>

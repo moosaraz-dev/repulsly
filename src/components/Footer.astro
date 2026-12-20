@@ -1,5 +1,5 @@
 ---
-import { nav, site, cta, quote, mailto } from '../data/site';
+import { nav, site, quote } from '../data/site';
 import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 const explore = nav.filter((n) => n.href !== '#other-services');
@@ -9,7 +9,7 @@ const services = [
   { label: 'Ebooks and audiobooks', href: '#other-services' },
   { label: 'Website design', href: '#other-services' },
   { label: 'Newsletters', href: '#other-services' },
-  { label: quote.label, href: mailto(quote.subject, quote.body) },
+  { label: quote.label, href: '#contact' },
 ];
 ---
 
@@ -35,7 +35,7 @@ const services = [
       <h2>Contact</h2>
       <ul>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
-        <li><a href={mailto()}>Get a free sample</a></li>
+        <li><a href="#contact">Get a free sample</a></li>
       </ul>
     </div>
   </div>

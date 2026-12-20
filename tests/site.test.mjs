@@ -253,8 +253,20 @@ test('every plan shows its free stories', () => {
   for (const s of ['2 a week', '4 a week', 'daily']) assert.ok(h.includes(s), s);
 });
 
-test('quote button asks for a quote', () => {
-  assert.match(html(), /href="mailto:hello@repulsly\.com\?subject=Quote%20request[^"]*"[^>]*>\s*Get a quote/);
+test('quote button goes to the contact section', () => {
+  assert.match(html(), /href="#contact"[^>]*>\s*Get a quote/);
+});
+
+test('free sample and quote buttons go to the contact section, which shows just the email', () => {
+  const h = html();
+  const links = [...h.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>\s*(?:<span[^>]*>)?\s*(Get a free sample[^<]*|Get a quote)/g)];
+  assert.ok(links.length >= 6, `found ${links.length} buttons`);
+  for (const [, href, label] of links) assert.equal(href, '#contact', `${label.trim()} → ${href}`);
+  const i = h.indexOf('<section id="contact"');
+  assert.ok(i >= 0, 'contact section');
+  const s = h.slice(i, h.indexOf('</section>', i));
+  assert.match(s, /<a class="email"[^>]*href="mailto:hello@repulsly\.com"[^>]*>hello@repulsly\.com<\/a>/);
+  assert.doesNotMatch(s, /class="btn/, 'no button, just the email');
 });
 
 test('problem graphic is an animated flow under the heading', () => {
@@ -392,7 +404,7 @@ test('what you get ends with the free sample call to action', () => {
   const end = s.slice(s.lastIndexOf('</ul>'));
   assert.match(end, /<h3[^>]*>Want to see yours\?<\/h3>/);
   assert.match(end, /make a free sample from it/);
-  assert.match(end, /<a class="btn btn-primary[^"]*" href="mailto:[^"]*\?subject=/);
+  assert.match(end, /<a class="btn btn-primary[^"]*" href="#contact"/);
   assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });
 
@@ -405,11 +417,11 @@ const customHtml = () => {
 
 test('custom work has one quote button, beside the heading, before the boxes', () => {
   const s = customHtml();
-  const quotes = [...s.matchAll(/href="mailto:[^"]*subject=Quote%20request[&"]/g)];
+  const quotes = [...s.matchAll(/href="#contact"/g)];
   assert.equal(quotes.length, 1, 'a single call to action');
-  const btn = s.indexOf('subject=Quote%20request');
+  const btn = s.indexOf('href="#contact"');
   assert.ok(btn < s.indexOf('<div class="groups'), 'button comes before the boxes');
-  assert.match(s, /<a class="btn btn-primary[^"]*" href="mailto:[^"]*subject=Quote%20request[&"]/);
+  assert.match(s, /<a class="btn btn-primary[^"]*" href="#contact"/);
 });
 
 test('custom work shows the service boxes with descriptions, no animation', () => {

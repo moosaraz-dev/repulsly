@@ -1,5 +1,5 @@
 ---
-import { hero, cta, mailto } from '../data/site';
+import { hero, cta } from '../data/site';
 import Icon from './Icon.astro';
 import EngineFlow from './EngineFlow.astro';
 
@@ -16,7 +16,7 @@ const [first, ...rest] = hero.tagline.split(/(?<=\.)\s+/);
       </h1>
       <p class="subhead">{hero.subhead}</p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href={mailto()}>
+        <a class="btn btn-primary btn-lg" href="#contact">
           {cta.label}
           <Icon name="arrow" />
         </a>

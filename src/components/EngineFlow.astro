@@ -64,7 +64,15 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
 
   <path id={`${ID}-in`} d={`M98 150 L${cx} ${cy}`} stroke="#3A3D46" stroke-width=".8" fill="none" class="hairline" />
   <Fragment set:html={wires} />
-  <g class="eye" set:html={eye} />
+  <g class="eye-hit" tabindex="0" role="img" aria-label="Repulsly engine">
+    <g class="eye" set:html={eye} />
+    <circle cx={cx} cy={cy} r={r + 6} fill="transparent" />
+    <g class="eye-tip" aria-hidden="true">
+      <rect x={cx - 50} y={cy - r - 32} width="100" height="20" rx="10" fill="#F2F3F5" />
+      <path d={`M${cx - 4} ${cy - r - 12} l4 4 4 -4z`} fill="#F2F3F5" />
+      <text x={cx} y={cy - r - 18.4} text-anchor="middle" font-size="9.5" font-weight="600" fill="#17181C" font-family="Inter Variable, system-ui, sans-serif">Repulsly engine</text>
+    </g>
+  </g>
 
   <!-- Unnamed video player -->
   <g class="player" transform="translate(0 114) scale(.8) translate(0 -96)" aria-hidden="true">
@@ -157,6 +165,20 @@ const tipWidth = (tip: string) => tip.length * 5.4 + 18;
   }
   .mono {
     font-family: var(--font-mono);
+  }
+  .eye-hit {
+    cursor: pointer;
+    outline: none;
+  }
+  .eye-tip {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .eye-hit:hover .eye-tip,
+  .eye-hit:focus-visible .eye-tip {
+    opacity: 1;
+    transform: none;
   }
   .plat {
     cursor: pointer;

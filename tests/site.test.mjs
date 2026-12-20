@@ -71,7 +71,7 @@ test('six focusable platforms', () => {
 
 test('player is unnamed', () => {
   const texts = [...flowSvg().matchAll(/>([^<>]+)</g)].map((m) => decode(m[1]).trim()).filter(Boolean);
-  const allowed = new Set(['12:04 / 42:18', 'CC', 'your long video', 'Reels', 'Reels · Carousels', 'Shorts', 'Threads', 'Posts', 'Articles']);
+  const allowed = new Set(['12:04 / 42:18', 'CC', 'your long video', 'Repulsly engine', 'Reels', 'Reels · Carousels', 'Shorts', 'Threads', 'Posts', 'Articles']);
   for (const t of texts) assert.ok(allowed.has(t), `unexpected text "${t}"`);
 });
 
@@ -212,4 +212,19 @@ test('hero eye styles do not depend on the CTA eye', () => {
 test('phone logo row keeps list semantics', () => {
   assert.doesNotMatch(html(), /<li[^>]*role="img"/);
   assert.equal(html().match(/role="listitem"/g)?.length, 6);
+});
+
+test('eye names the Repulsly engine on hover and focus', () => {
+  const f = flowSvg();
+  assert.match(f, /<g class="eye-hit" tabindex="0" role="img" aria-label="Repulsly engine"/);
+  assert.match(f, /class="eye-tip"[\s\S]*?>Repulsly engine</);
+  const c = css().replace(/\s+/g, '');
+  assert.match(c, /\.eye-hit[^{]*:hover[^{]*\.eye-tip[^{]*\{[^}]*opacity:1/);
+  assert.match(c, /\.eye-hit[^{]*:focus-visible[^{]*\.eye-tip/);
+});
+
+test('copy calls it the Repulsly engine', () => {
+  const h = decode(html());
+  assert.ok(h.includes('The Repulsly engine turns one long video'));
+  assert.doesNotMatch(h, /repurposing engine/i);
 });

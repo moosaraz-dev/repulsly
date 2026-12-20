@@ -464,3 +464,20 @@ test('phone layout: tighter spacing, swipeable cards, two-column previews', () =
   assert.doesNotMatch(c, /\.previews[^{]*\{grid-template-columns:1fr\}/, 'previews stay two across');
   assert.doesNotMatch(c, /\.inner[^{]*\{grid-template-columns:1fr\}/, 'footer links stay two across');
 });
+
+// ---------- Type adapts to the screen; body paragraphs justified ----------
+test('text sizes scale with the screen', () => {
+  const c = css().replace(/\s+/g, '');
+  for (const t of ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'])
+    assert.match(c, new RegExp(`--text-${t}:clamp\\(`), `--text-${t} is fluid`);
+});
+
+test('body paragraphs are justified with hyphenation, centred blocks stay centred', () => {
+  const c = css().replace(/\s+/g, '');
+  assert.match(c, /(^|})p\{[^}]*text-align:justify/, 'paragraphs justified');
+  assert.match(c, /(^|})p\{[^}]*hyphens:auto/, 'hyphenation avoids gaps');
+  assert.match(c, /\.center[^{]*p\{[^}]*text-align:center/, 'centred headings keep centred text');
+  assert.match(c, /\.notes[^{]*p[^{]*\{[^}]*text-align:center/, 'pricing notes centred');
+  const phone = mediaBlocks(c, 'max-width:720px') + mediaBlocks(c, 'width<=720px');
+  assert.match(phone, /\.panel[^{]*p[^{]*\{[^}]*text-align:center/, 'closing section centred on phones');
+});

@@ -109,17 +109,9 @@ h3 {
   line-height: 1.3;
 }
 
-/* Body paragraphs line up on both edges; hyphenation keeps word gaps even
-   on narrow screens. The last line stays left-aligned. */
 p {
   margin: 0;
   text-wrap: pretty;
-  text-align: justify;
-  hyphens: auto;
-}
-.center p {
-  text-align: center;
-  hyphens: manual;
 }
 
 img,

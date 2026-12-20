@@ -1,5 +1,5 @@
 ---
-import { plans, pricingCopy, cta, mailto } from '../data/site';
+import { plans, pricingCopy, mailto } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
@@ -16,17 +16,6 @@ import Icon from './Icon.astro';
         <li class:list={["plan", { featured: plan.featured }]} data-reveal style={`--reveal-delay:${i * 80}ms`}>
           <h3>{plan.name}</h3>
           <p class="blurb">{plan.blurb}</p>
-          <p class="price">
-            <span class="amount">${plan.price}</span>
-            <span class="per">/ month</span>
-          </p>
-          <a
-            class="btn btn-secondary choose"
-            href={mailto(`${plan.name} plan: free sample`)}
-            aria-label={`${cta.label}, ${plan.name} plan`}
-          >
-            Start with a free sample
-          </a>
           <p class="total">
             <strong>{plan.total}</strong> pieces of content a month
           </p>
@@ -49,6 +38,14 @@ import Icon from './Icon.astro';
               </li>
             )}
           </ul>
+          <a
+            class:list={['btn', plan.featured ? 'btn-primary' : 'btn-secondary', 'price-btn']}
+            href={mailto(`${plan.name} plan`, `Hi Repulsly,\n\nI'd like to start the ${plan.name} plan ($${plan.price} a month).\n\n`)}
+            aria-label={`Choose ${plan.name}, $${plan.price} a month`}
+          >
+            <span class="amount">${plan.price}</span>
+            <span class="per">/ month</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -73,7 +70,7 @@ import Icon from './Icon.astro';
   .plan {
     display: flex;
     flex-direction: column;
-    padding: var(--space-6);
+    padding: var(--space-5);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -85,7 +82,7 @@ import Icon from './Icon.astro';
       0 18px 60px -24px rgb(165 180 252 / 0.45);
   }
   h3 {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     font-weight: 600;
   }
   .blurb {
@@ -93,36 +90,33 @@ import Icon from './Icon.astro';
     font-size: var(--text-sm);
     color: var(--color-muted-foreground);
     min-height: 3em;
+    margin-bottom: 0;
   }
-  .price {
-    display: flex;
-    align-items: baseline;
+  .price-btn {
+    margin-top: auto;
+    width: 100%;
     gap: var(--space-2);
-    margin-top: var(--space-5);
+    align-items: baseline;
   }
-  .amount {
-    font-size: 3rem;
+  .price-btn .amount {
+    font-size: var(--text-xl);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .per {
-    color: var(--color-muted-foreground);
+  .price-btn .per {
     font-size: var(--text-sm);
+    font-weight: 500;
+    opacity: 0.7;
   }
-  .choose {
-    margin-top: var(--space-5);
-    width: 100%;
-  }
-  .choose:hover {
+  .btn-secondary.price-btn:hover {
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-on-primary);
   }
   .total {
-    margin-top: var(--space-6);
-    padding-bottom: var(--space-4);
+    margin-top: var(--space-4);
+    padding-bottom: var(--space-3);
     border-bottom: 1px solid var(--color-border);
     font-size: var(--text-sm);
     color: var(--color-muted-foreground);
@@ -133,10 +127,10 @@ import Icon from './Icon.astro';
   }
   .items {
     list-style: none;
-    margin: var(--space-4) 0 0;
+    margin: var(--space-3) 0 var(--space-5);
     padding: 0;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
     font-size: var(--text-sm);
   }
   .items li {
@@ -159,7 +153,7 @@ import Icon from './Icon.astro';
     font-variant-numeric: tabular-nums;
   }
   .free {
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
     border-top: 1px dashed var(--color-border);
   }
   .tag {

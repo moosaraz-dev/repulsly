@@ -386,3 +386,16 @@ test('what you get ends with the free sample call to action', () => {
   assert.match(end, /<a class="btn btn-primary[^"]*" href="mailto:[^"]*\?subject=/);
   assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });
+
+// ---------- Pricing: the price is the button ----------
+test('each plan button holds its price, no free sample button per card', () => {
+  const h = html();
+  const a = h.indexOf('<section id="pricing"');
+  const s = h.slice(a, h.indexOf('</section>', a));
+  assert.doesNotMatch(s, /Start with a free sample/);
+  for (const [name, price] of [['Spark', 100], ['Surge', 150], ['Blaze', 250]]) {
+    const btn = s.match(new RegExp(`<a class="btn[^"]*price-btn[^"]*" href="mailto:[^"]*subject=${name}[^"]*"[^>]*>([\\s\\S]*?)</a>`));
+    assert.ok(btn, `${name} button`);
+    assert.match(btn[1], new RegExp(`\\$${price}`), `${name} price in button`);
+  }
+});

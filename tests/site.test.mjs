@@ -84,3 +84,20 @@ test('all keyTimes valid', () => {
     for (let i = 1; i < k.length; i++) assert.ok(k[i] >= k[i - 1] && k[i] <= 1, `ascending, ≤1: ${k}`);
   }
 });
+
+// ---------- How it works (Task 5) ----------
+const howJson = JSON.parse(readFileSync(new URL('../src/data/content/how-it-works.json', import.meta.url), 'utf8'));
+
+test('pipeline uses json copy', () => {
+  const h = decode(html());
+  assert.ok(h.includes(howJson.heading), 'heading');
+  assert.equal(howJson.steps.length, 4);
+  for (const s of howJson.steps) {
+    assert.ok(h.includes(s.title), s.title);
+    assert.ok(h.includes(s.body), s.body);
+  }
+});
+
+test('pipeline labels', () => {
+  for (const l of ['INPUT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`>${l}<`));
+});

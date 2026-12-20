@@ -1,20 +1,21 @@
 {
+  "heading": "Record once. The engine handles the rest.",
   "steps": [
     {
       "title": "Send one video",
       "body": "Share a link to a sermon, a walkthrough, a talk or a podcast episode. Nothing to prepare."
     },
     {
-      "title": "We repurpose it",
-      "body": "We find the strongest moments and turn them into captioned shorts, carousels, posts and articles in your voice."
+      "title": "The engine finds the moments",
+      "body": "It picks out the strongest moments and ideas in your video."
     },
     {
-      "title": "We publish it",
-      "body": "Your content goes out across Facebook, Instagram, YouTube, X and LinkedIn."
+      "title": "Reshaped for every feed",
+      "body": "Each moment becomes captioned shorts, carousels, posts and articles in your voice, in the format each platform rewards."
     },
     {
-      "title": "Repeat every month",
-      "body": "Send your next video and keep showing up, without recording anything extra."
+      "title": "Published where your audience is",
+      "body": "Your content goes out across Facebook, Instagram, YouTube, X and LinkedIn. Send your next video and repeat every month."
     }
   ]
 }

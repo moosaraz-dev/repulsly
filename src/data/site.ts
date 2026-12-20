@@ -7,7 +7,8 @@
 import settings from './content/settings.json';
 import heroData from './content/hero.json';
 import problemData from './content/problem.json';
-import howItWorks from './content/how-it-works.json';
+import howItWorksData from './content/how-it-works.json';
+import { withHowItWorksDefaults } from '../lib/content-defaults';
 import servicesData from './content/services.json';
 import samplesData from './content/samples.json';
 import pricingData from './content/pricing.json';
@@ -55,6 +56,7 @@ export const mailto = (subject = cta.subject, body = cta.body) =>
 
 export const hero = heroData;
 export const problem = problemData;
+export const howItWorks = withHowItWorksDefaults(howItWorksData);
 export const steps = howItWorks.steps;
 
 export const services = servicesData.services as {

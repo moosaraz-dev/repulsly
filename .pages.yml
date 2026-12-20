@@ -74,6 +74,7 @@ content:
     path: src/data/content/how-it-works.json
     format: json
     fields:
+      - { name: heading, label: Section heading, type: string }
       - name: steps
         label: Steps
         type: object

@@ -267,3 +267,13 @@ test('problem flow stresses the missed places, not the one post', () => {
   assert.doesNotMatch(f, /attributeName="stroke-opacity"/, 'one post never flashes');
   assert.match(f, /class="one-post"[^>]*filter=/, 'one post is muted');
 });
+
+test('problem orbit carries the eye spectrum', () => {
+  const h = html();
+  const f = h.slice(h.indexOf('data-problem-flow'), h.indexOf('</figure>', h.indexOf('data-problem-flow')));
+  const segs = [...f.matchAll(/class="orbit-seg"[^>]*stroke="(#[0-9a-f]{6})"/gi)].map((m) => m[1].toLowerCase());
+  assert.ok(segs.length >= 48, `spectrum segments: ${segs.length}`);
+  assert.ok(new Set(segs).size >= 24, 'colours vary around the ring');
+  assert.ok(segs.includes('#0a66c2') || segs.includes('#1877f2'), 'starts in the spectrum blues');
+  assert.match(f, /class="orbit-flow"/, 'a light flows around the ring');
+});

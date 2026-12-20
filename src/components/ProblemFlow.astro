@@ -40,7 +40,7 @@ const tags = g.tags.map((label, i) => {
 });
 const one = at(0);
 // The eye's spectrum, laid around the orbit as short arcs (SVG has no conic gradient).
-const SEGS = 72;
+const SEGS = 48;
 const orbit = Array.from({ length: SEGS }, (_, i) => {
   const a0 = -Math.PI / 2 + (i / SEGS) * Math.PI * 2;
   const a1 = -Math.PI / 2 + ((i + 1.15) / SEGS) * Math.PI * 2;

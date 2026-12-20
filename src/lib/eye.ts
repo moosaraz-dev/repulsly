@@ -27,6 +27,8 @@ export interface EyeOptions {
   r: number;
   fibers?: number;
   animated?: boolean;
+  /** 'small' trims crypts, collarette points and mist for tiny eyes. */
+  detail?: 'full' | 'small';
 }
 
 const MIST: [string, number, number, number, number, string][] = [
@@ -40,11 +42,14 @@ const MIST: [string, number, number, number, number, string][] = [
 const PUPIL_TIMING =
   'keyTimes="0;.14;.42;.8;1" calcMode="spline" keySplines=".2 .8 .3 1;0 0 1 1;.45 0 .25 1;0 0 1 1" dur="5s" repeatCount="indefinite"';
 
-export function renderEye({ id, cx, cy, r: R, fibers = 170, animated = true }: EyeOptions): string {
+export function renderEye({ id, cx, cy, r: R, fibers: fiberCount, animated = true, detail = 'full' }: EyeOptions): string {
+  const small = detail === 'small';
+  const fibers = fiberCount ?? (small ? 60 : 170);
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const f = (n: number, d = 2) => n.toFixed(d);
-  const pt = (r: number, a: number) => [f(cx + r * Math.cos(a)), f(cy + r * Math.sin(a))];
+  // One decimal is finer than any screen shows these at, and keeps the markup light.
+  const pt = (r: number, a: number) => [f(cx + r * Math.cos(a), 1), f(cy + r * Math.sin(a), 1)];
   const stops = SPECTRUM;
   const P = R * 0.17;
 
@@ -72,7 +77,7 @@ export function renderEye({ id, cx, cy, r: R, fibers = 170, animated = true }: E
   }
 
   let crypts = '';
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < (small ? 6 : 26); i++) {
     const a = rnd() * Math.PI * 2;
     const rr = P + (R - P) * (0.25 + rnd() * 0.6);
     const [x, y] = pt(rr, a);
@@ -80,14 +85,14 @@ export function renderEye({ id, cx, cy, r: R, fibers = 170, animated = true }: E
   }
 
   let collar = '';
-  const N = 64;
+  const N = small ? 24 : 64;
   for (let i = 0; i <= N; i++) {
     const a = (i / N) * Math.PI * 2;
     const rr = R * 0.47 + (rnd() - 0.5) * R * 0.07;
     collar += (i ? 'L' : 'M') + pt(rr, a).join(' ');
   }
 
-  const mist = MIST.map(([col, dx, dy, rr, op, dur]) => {
+  const mist = (small ? MIST.slice(0, 3) : MIST).map(([col, dx, dy, rr, op, dur]) => {
     const drift = animated
       ? `<animateTransform attributeName="transform" type="translate" values="0 0;${f(-dx * R * 0.5, 1)} ${f(dy * R * 0.4, 1)};${f(dx * R * 0.3, 1)} ${f(-dy * R * 0.5, 1)};0 0" dur="${dur}" repeatCount="indefinite"/>`
       : '';

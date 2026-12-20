@@ -316,10 +316,14 @@ test('detect revolves', () => {
   assert.match(stepSvg('detect'), /animateTransform[^>]*type="rotate"/);
 });
 
-test('reshape moves 3d cubes', () => {
+test('reshape shows the Repulsly eye', () => {
   const s = stepSvg('reshape');
-  assert.ok((s.match(/class="face"/g)?.length ?? 0) >= 9, 'three cubes with three faces each');
-  assert.match(s, /animateTransform[^>]*type="translate"/);
+  assert.ok((s.match(/class="fib"/g)?.length ?? 0) >= 60, 'iris fibres');
+  assert.match(s, /attributeName="r" values=/, 'pupil loop');
+  assert.match(s, /clip-path="url\(#step-eye-clip\)"/, 'kept inside the step circle');
+  assert.doesNotMatch(s, /class="face"/, 'cubes removed');
+  const c = css().replace(/\s+/g, '');
+  assert.match(c, /\[data-step-anim\][^{]*\.vein[^{]*\{[^}]*animation:/, 'veins flow in the step eye');
 });
 
 test('reach pops people', () => {

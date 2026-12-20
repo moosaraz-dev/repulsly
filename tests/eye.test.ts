@@ -57,3 +57,10 @@ test('static mode has no animation', () => {
 test('no hard white catchlight dot', () => {
   assert.doesNotMatch(renderEye(base), /<circle[^>]*fill="#fff" opacity="\.9"/);
 });
+
+test('small detail draws a lighter eye without changing the default', () => {
+  const full = renderEye(base);
+  const small = renderEye({ ...base, detail: 'small' });
+  assert.ok(small.length < full.length * 0.75, `${small.length} vs ${full.length}`);
+  assert.equal(renderEye({ ...base, detail: 'full' }), full);
+});

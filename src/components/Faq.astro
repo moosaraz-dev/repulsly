@@ -1,5 +1,5 @@
 ---
-import { faqs } from '../data/site';
+import { faqs, faqTitle } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
   <div class="container-narrow">
     <div class="section-head center" data-reveal>
       <span class="eyebrow">FAQ</span>
-      <h2 id="faq-title">Questions, answered plainly.</h2>
+      <h2 id="faq-title">{faqTitle}</h2>
     </div>
     <div class="list" data-reveal>
       {faqs.map((f) => (

@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 const hasSamples = samples.length > 0;
 ---
 
-<section id="samples" class="section" aria-labelledby="samples-title">
+<section id="samples" class="section section-alt" aria-labelledby="samples-title">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">Real samples</span>
@@ -49,11 +49,8 @@ const hasSamples = samples.length > 0;
           </div>
           <div class="pending-copy">
             <span class="badge static">{samplesCopy.label}</span>
-            <h3>The best sample is one made from your own video.</h3>
-            <p>
-              We are adding real work here as it is made. In the meantime, send us a link and we will show you
-              exactly what we would make for you.
-            </p>
+            <h3>{samplesCopy.pendingTitle}</h3>
+            <p>{samplesCopy.pendingBody}</p>
             <a class="btn btn-primary" href={mailto()}>
               {cta.label}
               <Icon name="arrow" />

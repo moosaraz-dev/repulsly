@@ -1,21 +1,22 @@
 {
-  "heading": "Record once. The engine handles the rest.",
+  "heading": "Post once. We handle the rest.",
   "steps": [
     {
-      "title": "Send one video",
-      "body": "Share a link to a sermon, a walkthrough, a talk or a podcast episode. Nothing to prepare."
+      "title": "Connect your channels, once.",
+      "body": "Tell us where you post. That’s the only setup you’ll ever do."
     },
     {
-      "title": "The engine finds the moments",
-      "body": "It picks out the strongest moments and ideas in your video."
+      "title": "We know when you publish.",
+      "body": "The moment a new video goes live, our system picks it up automatically. No links, no emails, nothing to send."
     },
     {
-      "title": "Reshaped for every feed",
-      "body": "Each moment becomes captioned shorts, carousels, posts and articles in your voice, in the format each platform rewards."
+      "title": "We turn it into content.",
+      "body": "We find the strongest moments and make captioned shorts, carousels, X threads, LinkedIn posts and stories, all in your voice."
     },
     {
-      "title": "Published where your audience is",
-      "body": "Your content goes out across Facebook, Instagram, YouTube, X and LinkedIn. Send your next video and repeat every month."
+      "title": "We post it everywhere.",
+      "body": "Your content goes out across Facebook, Instagram, YouTube, X and LinkedIn."
     }
-  ]
+  ],
+  "loop": "Next week, upload your next video. We’ll take it from there."
 }

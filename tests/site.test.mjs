@@ -99,7 +99,7 @@ test('pipeline uses json copy', () => {
 });
 
 test('pipeline labels', () => {
-  for (const l of ['INPUT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`>${l}<`));
+  for (const l of ['CONNECT', 'DETECT', 'RESHAPE', 'REACH']) assert.match(html(), new RegExp(`>${l}<`));
 });
 
 // ---------- Sections (Task 6) ----------
@@ -111,7 +111,7 @@ const strings = (v, path = []) => {
   if (v && typeof v === 'object')
     return Object.entries(v)
       .filter(([k]) => !SKIP_KEYS.has(k))
-      .filter(([k]) => !(path.at(-1) === 'cta' && (k === 'subject' || k === 'body')))
+      .filter(([k]) => !(['cta', 'quote'].includes(path.at(-1)) && (k === 'subject' || k === 'body')))
       .flatMap(([k, x]) => strings(x, [...path, k]));
   return [];
 };
@@ -123,7 +123,8 @@ const decodeAll = (s) =>
     .replace(/&gt;/g, '>');
 
 test('all written content is on the page', () => {
-  const h = decodeAll(html());
+  // Visible text: tags removed, whitespace collapsed (headings span several elements).
+  const h = decodeAll(html()) + ' ' + decodeAll(html().replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ');
   const samplesOn = JSON.parse(readFileSync(new URL('samples.json', contentDir), 'utf8')).samples.length > 0;
   const missing = [];
   for (const f of readdirSync(contentDir).filter((f) => f.endsWith('.json'))) {
@@ -144,12 +145,12 @@ test('final CTA shows a still eye', () => {
   assert.doesNotMatch(section, /<animate/);
 });
 
-test('growth plan highlighted', () => {
+test('surge plan highlighted', () => {
   const cards = [...html().matchAll(/<li class="([^"]*\bplan\b[^"]*)"[\s\S]*?<h3[^>]*>([^<]+)<\/h3>/g)];
-  const growth = cards.find((m) => m[2].trim() === 'Growth');
-  assert.ok(growth, 'growth card');
+  const growth = cards.find((m) => m[2].trim() === 'Surge');
+  assert.ok(growth, 'surge card');
   assert.match(growth[1], /\bfeatured\b/);
-  for (const m of cards) if (m[2].trim() !== 'Growth') assert.doesNotMatch(m[1], /\bfeatured\b/);
+  for (const m of cards) if (m[2].trim() !== 'Surge') assert.doesNotMatch(m[1], /\bfeatured\b/);
 });
 
 // ---------- Motion, phone, weight (Task 7) ----------
@@ -224,7 +225,22 @@ test('eye names the Repulsly engine on hover and focus', () => {
 });
 
 test('copy calls it the Repulsly engine', () => {
+  assert.doesNotMatch(decode(html()), /repurposing engine/i);
+});
+
+// ---------- Copy doc update ----------
+test('new sections are on the page', () => {
+  const h = html();
+  assert.match(h, /<section id="control"/);
+  assert.match(h, /<section id="other-services"/);
+  assert.match(h, /href="#other-services"[^>]*>Other services</);
+});
+
+test('every plan shows its free stories', () => {
   const h = decode(html());
-  assert.ok(h.includes('The Repulsly engine turns one long video'));
-  assert.doesNotMatch(h, /repurposing engine/i);
+  for (const s of ['2 a week', '4 a week', 'daily']) assert.ok(h.includes(s), s);
+});
+
+test('quote button asks for a quote', () => {
+  assert.match(html(), /href="mailto:hello@repulsly\.com\?subject=Quote%20request[^"]*"[^>]*>\s*Get a quote/);
 });

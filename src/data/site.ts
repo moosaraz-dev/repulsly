@@ -15,6 +15,8 @@ import pricingData from './content/pricing.json';
 import audiencesData from './content/audiences.json';
 import faqData from './content/faq.json';
 import finalCtaData from './content/final-cta.json';
+import controlData from './content/control.json';
+import otherServicesData from './content/other-services.json';
 
 export type IconName =
   | 'video'
@@ -26,7 +28,8 @@ export type IconName =
   | 'home'
   | 'compass'
   | 'mic'
-  | 'store';
+  | 'store'
+  | 'play';
 
 // Real samples only. Each entry must be made from a real client video.
 export type Sample = {
@@ -42,14 +45,16 @@ type Plan = {
   price: number;
   blurb: string;
   items: { label: string; value: number }[];
-  perVideo: { shorts: number; carousels: number };
+  stories?: string;
+  featured?: boolean;
 };
 
-const { cta: ctaData, nav: navData, ...siteData } = settings;
+const { cta: ctaData, nav: navData, quote: quoteData, ...siteData } = settings;
 
 export const site = siteData;
 export const cta = ctaData;
 export const nav = navData;
+export const quote = quoteData;
 
 export const mailto = (subject = cta.subject, body = cta.body) =>
   `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -88,4 +93,8 @@ export const audiences = audiencesData.audiences as {
 }[];
 
 export const faqs = faqData.faqs;
+export const faqTitle = faqData.title;
+export const audienceTitle = audiencesData.title;
+export const control = controlData;
+export const otherServices = otherServicesData;
 export const finalCta = finalCtaData;

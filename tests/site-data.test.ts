@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { withHowItWorksDefaults, HOW_IT_WORKS_HEADING } from '../src/lib/content-defaults.ts';
 
 test('heading defaults when missing', () => {
-  assert.equal(HOW_IT_WORKS_HEADING, 'Record once. The engine handles the rest.');
+  assert.equal(HOW_IT_WORKS_HEADING, 'Post once. We handle the rest.');
   assert.equal(withHowItWorksDefaults({ steps: [] }).heading, HOW_IT_WORKS_HEADING);
 });
 

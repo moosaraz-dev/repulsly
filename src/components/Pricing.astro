@@ -3,7 +3,7 @@ import { plans, pricingCopy, cta, mailto } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<section id="pricing" class="section section-alt" aria-labelledby="pricing-title">
+<section id="pricing" class="section" aria-labelledby="pricing-title">
   <div class="container">
     <div class="section-head center" data-reveal>
       <span class="eyebrow">Packages and pricing</span>
@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
 
     <ul class="plans">
       {plans.map((plan, i) => (
-        <li class:list={["plan", { featured: plan.name === "Growth" }]} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+        <li class:list={["plan", { featured: plan.featured }]} data-reveal style={`--reveal-delay:${i * 80}ms`}>
           <h3>{plan.name}</h3>
           <p class="blurb">{plan.blurb}</p>
           <p class="price">
@@ -41,18 +41,21 @@ import Icon from './Icon.astro';
                 <span class="item-value">{item.value === 0 ? <span class="sr-only">None</span> : item.value}</span>
               </li>
             ))}
+            {plan.stories && (
+              <li class="free">
+                <Icon name="check" size={18} />
+                <span class="item-label">Stories <span class="tag">free</span></span>
+                <span class="item-value">{plan.stories}</span>
+              </li>
+            )}
           </ul>
-          <p class="per-video">
-            Up to {plan.perVideo.shorts} shorts and {plan.perVideo.carousels}{' '}
-            {plan.perVideo.carousels === 1 ? 'carousel' : 'carousels'} from any one video
-          </p>
         </li>
       ))}
     </ul>
 
     <div class="notes" data-reveal>
       <p><sup>*</sup> {pricingCopy.blogNote}</p>
-      <p>{pricingCopy.perVideoNote}</p>
+      <p>{pricingCopy.cadenceNote}</p>
     </div>
   </div>
 </section>
@@ -155,11 +158,19 @@ import Icon from './Icon.astro';
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .per-video {
-    margin-top: auto;
-    padding-top: var(--space-5);
-    font-size: var(--text-xs);
-    color: var(--color-muted-foreground);
+  .free {
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--color-border);
+  }
+  .tag {
+    margin-left: var(--space-1);
+    padding: 0.0625rem 0.4375rem;
+    border-radius: 999px;
+    background: rgb(16 185 129 / 0.14);
+    color: #6ee7b7;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
   }
   .notes {
     display: grid;

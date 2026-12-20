@@ -13,7 +13,7 @@ const stripFor = (detail: string) => {
 };
 ---
 
-<section id="what-you-get" class="section section-alt" aria-labelledby="services-title">
+<section id="what-you-get" class="section" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">What you get</span>
@@ -55,11 +55,6 @@ const stripFor = (detail: string) => {
     border-radius: var(--radius);
     transition: border-color var(--dur) var(--ease);
   }
-  /* 3 + 2 layout: last two cards share the second row */
-  .card:nth-child(4),
-  .card:nth-child(5) {
-    grid-column: span 3;
-  }
   .strip {
     position: absolute;
     inset: 0 0 auto;
@@ -100,13 +95,8 @@ const stripFor = (detail: string) => {
     .cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .card,
-    .card:nth-child(4),
-    .card:nth-child(5) {
+    .card {
       grid-column: span 1;
-    }
-    .card:nth-child(5) {
-      grid-column: 1 / -1;
     }
   }
   @media (max-width: 560px) {

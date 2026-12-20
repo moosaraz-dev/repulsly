@@ -10,6 +10,17 @@ import { problem } from '../data/site';
     </div>
     <div class="body" data-reveal style="--reveal-delay:80ms">
       {problem.body.map((p) => <p>{p}</p>)}
+      <figure class="graphic" aria-label={`${problem.graphic.from} turned into ${problem.graphic.to}. ${problem.graphic.caption}`}>
+        <div class="route" aria-hidden="true">
+          <span class="pill">{problem.graphic.from}</span>
+          <span class="arrow">→</span>
+          <span class="pill one">{problem.graphic.to}</span>
+        </div>
+        <ul class="tags" aria-hidden="true">
+          {problem.graphic.tags.map((t) => <li>{t}</li>)}
+        </ul>
+        <figcaption>{problem.graphic.caption}</figcaption>
+      </figure>
       <blockquote>
         <p>{problem.pullquote}</p>
       </blockquote>
@@ -32,6 +43,55 @@ import { problem } from '../data/site';
     display: grid;
     gap: var(--space-4);
     font-size: var(--text-lg);
+    color: var(--color-muted-foreground);
+  }
+  .graphic {
+    margin: var(--space-6) 0 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .route {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .pill {
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-foreground);
+  }
+  .pill.one {
+    color: var(--color-muted-foreground);
+  }
+  .arrow {
+    color: var(--color-muted-foreground);
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+  }
+  .tags li {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    border: 1px dashed var(--color-border-strong);
+    color: var(--color-muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    opacity: 0.75;
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
     color: var(--color-muted-foreground);
   }
   blockquote {

@@ -11,7 +11,7 @@ const [first, ...rest] = hero.tagline.split(/(?<=\.)\s+/);
     <div class="copy">
       <span class="eyebrow">{hero.eyebrow}</span>
       <h1 id="hero-title">
-        <span class="line">{first}</span>
+        <span class="line">{first}</span>{' '}
         {rest.length > 0 && <span class="line accent">{rest.join(' ')}</span>}
       </h1>
       <p class="subhead">{hero.subhead}</p>
@@ -20,6 +20,7 @@ const [first, ...rest] = hero.tagline.split(/(?<=\.)\s+/);
           {cta.label}
           <Icon name="arrow" />
         </a>
+        {hero.secondaryLabel && <a class="btn btn-secondary btn-lg" href="#how-it-works">{hero.secondaryLabel}</a>}
       </div>
       <p class="note">{hero.note}</p>
     </div>

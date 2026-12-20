@@ -1,0 +1,66 @@
+{
+  "eyebrow": "Custom work",
+  "title": "Need something bigger?",
+  "body": "Beyond your weekly content, we build the assets that turn viewers into an audience. Every project is quoted to fit, so tell us what you have in mind.",
+  "groups": [
+    {
+      "title": "Grow your audience",
+      "items": [
+        {
+          "title": "Lead magnets",
+          "body": "Workbooks, checklists and guides that grow your email list."
+        },
+        {
+          "title": "Newsletters",
+          "body": "Written in your voice and sent on a schedule."
+        },
+        {
+          "title": "Email sequences",
+          "body": "Welcome and launch emails that follow up with new subscribers."
+        },
+        {
+          "title": "Website design",
+          "body": "A site that looks like you and turns visitors into leads."
+        }
+      ]
+    },
+    {
+      "title": "Publish your work",
+      "items": [
+        {
+          "title": "Ebooks and books",
+          "body": "Written, edited and formatted, ready to publish."
+        },
+        {
+          "title": "Audiobooks",
+          "body": "Your book, narrated and produced."
+        },
+        {
+          "title": "Study and discussion guides",
+          "body": "Printable guides for sermon series, programs and courses."
+        }
+      ]
+    },
+    {
+      "title": "Get more from what you make",
+      "items": [
+        {
+          "title": "Podcast repurposing",
+          "body": "Show notes, summaries and clips from your audio episodes."
+        },
+        {
+          "title": "YouTube optimisation",
+          "body": "Titles, descriptions, chapters and thumbnails, so your video gets found."
+        },
+        {
+          "title": "Brand kits",
+          "body": "Colours, fonts and templates, so everything you post looks like you."
+        },
+        {
+          "title": "Performance reports",
+          "body": "A monthly summary of what’s working across your platforms."
+        }
+      ]
+    }
+  ]
+}

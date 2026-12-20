@@ -97,24 +97,4 @@ import Icon from './Icon.astro';
     }
   }
 
-  /* Phones: one card in view, the next peeking in; swipe sideways. */
-  @media (max-width: 720px) {
-    .groups {
-      display: flex;
-      max-width: none;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 1.25rem;
-      margin-inline: -1.25rem;
-      padding: var(--space-2) 1.25rem var(--space-4);
-      scrollbar-width: none;
-    }
-    .groups::-webkit-scrollbar {
-      display: none;
-    }
-    .group {
-      flex: 0 0 85%;
-      scroll-snap-align: start;
-    }
-  }
 </style>

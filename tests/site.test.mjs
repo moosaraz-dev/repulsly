@@ -208,7 +208,8 @@ test('page weight', () => {
   const raw = files.reduce((t, u) => t + readFileSync(u).length, 0);
   const sent = files.reduce((t, u) => t + gzipSync(readFileSync(u)).length, 0);
   assert.ok(sent < 60000, `transfer ${sent} bytes`);
-  assert.ok(raw < 300000, `raw ${raw} bytes`);
+  // Raw ceiling catches runaway growth; both hero and calendar ship a phone layout too.
+  assert.ok(raw < 340000, `raw ${raw} bytes`);
 });
 
 test('hero eye animations apply to the flow svg', () => {
@@ -436,12 +437,18 @@ test('phone layout: tighter spacing, swipeable cards, two-column previews', () =
   const c = css().replace(/\s+/g, '');
   const phone = mediaBlocks(c, 'max-width:720px') + mediaBlocks(c, 'width<=720px');
   assert.match(phone, /--section-y:3\.5rem/, 'tighter section spacing');
-  assert.match(phone, /\.calendar[^{]*\{[^}]*overflow-x:auto/, 'calendar swipes instead of shrinking');
-  assert.match(phone, /\.control-flow[^{]*\{[^}]*min-width:520px/);
-  for (const list of ['plans', 'groups']) {
-    assert.match(phone, new RegExp(`\\.${list}[^{]*\\{[^}]*scroll-snap-type:xmandatory`), `${list} swipe`);
-    assert.match(phone, new RegExp(`\\.${list}[^{]*\\{[^}]*overflow-x:auto`), `${list} scroll`);
-  }
+  assert.match(phone, /\.cal-h[^{]*\{[^}]*display:none/, 'week grid hidden on phones');
+  assert.match(phone, /\.cal-v[^{]*\{[^}]*display:block/, 'agenda shown on phones');
+  assert.doesNotMatch(phone, /\.calendar[^{]*\{[^}]*overflow-x:auto/, 'no sideways swipe');
+  const h = html();
+  const i = h.indexOf('<section id="control"');
+  const s = h.slice(i, h.indexOf('</section>', i));
+  const v = s.slice(s.indexOf('data-layout="v"'));
+  assert.match(s, /<svg[^>]*viewBox="0 0 300 400"[^>]*data-layout="v"/, 'agenda fits a phone width');
+  for (const d of ['Mon', 'Sun']) assert.match(v, new RegExp(`>${d}<`), `agenda ${d}`);
+  assert.equal(v.match(/class="slot"/g)?.length, 10, 'same ten pieces');
+  assert.match(v, /<animate[^>]*attributeName="y"/, 'the scan sweeps down');
+  assert.doesNotMatch(c, /scroll-snap-type/, 'pricing and custom work stack vertically, no sideways swipe');
   assert.doesNotMatch(c, /\.previews[^{]*\{grid-template-columns:1fr\}/, 'previews stay two across');
   assert.doesNotMatch(c, /\.inner[^{]*\{grid-template-columns:1fr\}/, 'footer links stay two across');
 });

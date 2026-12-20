@@ -132,7 +132,6 @@ ${veins}</g></g>
 ${pupil(R * 0.42, R * 0.19, `fill="url(#pu-${id})"`)}
 ${pupil(R * 0.44, R * 0.21, `fill="none" stroke="${colorAt(stops, 0.35)}" stroke-opacity=".4" stroke-width="${f(R * 0.014)}"`)}
 <ellipse cx="${hx}" cy="${hy}" rx="${f(R * 0.26, 1)}" ry="${f(R * 0.15, 1)}" transform="rotate(-35 ${hx} ${hy})" fill="#fff" opacity=".55" filter="url(#sb-${id})"/>
-<circle cx="${f(cx - R * 0.12, 1)}" cy="${f(cy - R * 0.18, 1)}" r="${f(R * 0.055)}" fill="#fff" opacity=".9"/>
 <path d="M${f(cx + R * 0.25, 1)} ${f(cy + R * 0.62, 1)} A${f(R * 0.7)} ${f(R * 0.7)} 0 0 0 ${f(cx + R * 0.64, 1)} ${f(cy + R * 0.2, 1)}" stroke="#fff" stroke-opacity=".22" stroke-width="${f(R * 0.04)}" fill="none" stroke-linecap="round" filter="url(#sb-${id})"/>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#sp-${id})" stroke-opacity=".6" stroke-width="${f(R * 0.02)}"/>`;
 }

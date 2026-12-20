@@ -53,3 +53,7 @@ test('static mode has no animation', () => {
   assert.doesNotMatch(out, /class="(vein|iris-turn|iris-flex)/);
   assert.match(out, /<circle[^>]*r="15\.00"[^>]*fill="url\(#pu-e\)"/);
 });
+
+test('no hard white catchlight dot', () => {
+  assert.doesNotMatch(renderEye(base), /<circle[^>]*fill="#fff" opacity="\.9"/);
+});

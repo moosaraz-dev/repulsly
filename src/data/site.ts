@@ -10,7 +10,6 @@ import problemData from './content/problem.json';
 import howItWorksData from './content/how-it-works.json';
 import { withHowItWorksDefaults } from '../lib/content-defaults';
 import servicesData from './content/services.json';
-import samplesData from './content/samples.json';
 import pricingData from './content/pricing.json';
 import audiencesData from './content/audiences.json';
 import faqData from './content/faq.json';
@@ -30,15 +29,6 @@ export type IconName =
   | 'mic'
   | 'store'
   | 'play';
-
-// Real samples only. Each entry must be made from a real client video.
-export type Sample = {
-  kind: 'short' | 'carousel';
-  title: string; // e.g. "Short from a Sunday sermon"
-  source: string; // e.g. "Made from one 42-minute sermon"
-  src: string; // /samples/xyz.mp4 or /samples/xyz.webp
-  poster?: string; // for videos
-};
 
 type Plan = {
   name: string;
@@ -71,12 +61,7 @@ export const services = servicesData.services as {
   detail: string;
 }[];
 
-const { samples: samplesList, ...samplesRest } = samplesData;
-// Drop entries the CMS left half-filled, and empty poster values.
-export const samples: Sample[] = (samplesList as Sample[])
-  .filter((s) => s.src)
-  .map((s) => (s.poster ? s : { ...s, poster: undefined }));
-export const samplesCopy = samplesRest;
+export const servicesCta = { title: servicesData.ctaTitle, body: servicesData.ctaBody };
 
 const { plans: planList, ...pricingRest } = pricingData;
 // The monthly total is always the sum of the items, so it can't drift.

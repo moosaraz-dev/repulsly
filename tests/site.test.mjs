@@ -126,10 +126,8 @@ const decodeAll = (s) =>
 test('all written content is on the page', () => {
   // Visible text: tags removed, whitespace collapsed (headings span several elements).
   const h = decodeAll(html()) + ' ' + decodeAll(html().replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ');
-  const samplesOn = JSON.parse(readFileSync(new URL('samples.json', contentDir), 'utf8')).samples.length > 0;
   const missing = [];
   for (const f of readdirSync(contentDir).filter((f) => f.endsWith('.json'))) {
-    if (f === 'samples.json' && !samplesOn) continue; // section hides itself until real samples exist
     const data = JSON.parse(readFileSync(new URL(f, contentDir), 'utf8'));
     for (const [p, s] of strings(data)) if (!h.includes(s)) missing.push(`${f}:${p}`);
   }
@@ -370,4 +368,21 @@ test('content previews keep titles, platforms and descriptions for screen reader
 test('content previews pause offscreen and have a still frame', () => {
   for (const m of servicesHtml().matchAll(/<svg[^>]*data-service-anim[^>]*>/g)) assert.match(m[0], /data-still-time="[\d.]+"/);
   assert.match(readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8'), /\[data-service-anim\]/);
+});
+
+test('samples section is gone, menu and CMS included', () => {
+  const h = html();
+  assert.doesNotMatch(h, /id="samples"/);
+  assert.doesNotMatch(h, /href="#samples"/);
+  const cms = readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(cms, /samples/i);
+});
+
+test('what you get ends with the free sample call to action', () => {
+  const s = servicesHtml();
+  const end = s.slice(s.lastIndexOf('</ul>'));
+  assert.match(end, /<h3[^>]*>Want to see yours\?<\/h3>/);
+  assert.match(end, /make a free sample from it/);
+  assert.match(end, /<a class="btn btn-primary[^"]*" href="mailto:[^"]*\?subject=/);
+  assert.match(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'), /name: ctaTitle/);
 });

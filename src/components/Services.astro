@@ -1,5 +1,5 @@
 ---
-import { services } from '../data/site';
+import { services, servicesCta, cta, mailto } from '../data/site';
 import ServiceAnim from './ServiceAnim.astro';
 import { platforms } from '../data/platforms';
 
@@ -43,6 +43,13 @@ const kindFor = {
         </li>
       ))}
     </ul>
+    <div class="sample-cta" data-reveal>
+      <div>
+        <h3>{servicesCta.title}</h3>
+        <p>{servicesCta.body}</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href={mailto()}>{cta.label}</a>
+    </div>
   </div>
 </section>
 
@@ -88,9 +95,48 @@ const kindFor = {
     letter-spacing: 0.04em;
     color: var(--color-muted-foreground);
   }
+  .sample-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: radial-gradient(60% 140% at 0% 50%, rgba(124, 58, 237, 0.1), transparent 70%), var(--color-surface);
+    overflow: hidden;
+  }
+  .sample-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, #0a66c2, #7c3aed, #dd2a7b, #f77737, #ff0000);
+    opacity: 0.7;
+  }
+  .sample-cta h3 {
+    margin-top: 0;
+  }
+  .sample-cta p {
+    margin-top: var(--space-2);
+    max-width: 36rem;
+    color: var(--color-muted-foreground);
+  }
+  .sample-cta .btn {
+    flex-shrink: 0;
+  }
   @media (max-width: 900px) {
     .previews {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .sample-cta {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-5);
     }
   }
   @media (max-width: 560px) {

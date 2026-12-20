@@ -3,10 +3,6 @@
 # JSON file in src/data/content/. Saving in the CMS commits to GitHub,
 # which triggers a rebuild of the live site.
 
-media:
-  input: public/samples
-  output: /samples
-
 content:
   - name: settings
     label: Site settings
@@ -130,40 +126,8 @@ content:
           - { name: title, label: Title, type: string }
           - { name: body, label: Description, type: text }
           - { name: detail, label: Platforms, type: string }
-
-  - name: samples
-    label: Samples
-    type: file
-    path: src/data/content/samples.json
-    format: json
-    fields:
-      - { name: title, label: Heading, type: string }
-      - { name: subhead, label: Text under the heading, type: text }
-      - { name: label, label: Badge on each sample, type: string }
-      - { name: pendingTitle, label: Heading shown until samples are added, type: string }
-      - { name: pendingBody, label: Text shown until samples are added, type: text }
-      - name: samples
-        label: Samples
-        description: Real work made from real client videos only. While this list is empty, the page shows empty frames instead.
-        type: object
-        list: true
-        fields:
-          - name: kind
-            label: Type
-            type: select
-            required: true
-            options:
-              values: [short, carousel]
-          - { name: title, label: Title, type: string, description: 'For example "Short from a Sunday sermon"' }
-          - { name: source, label: Source, type: string, description: 'For example "Made from one 42-minute sermon"' }
-          - name: src
-            label: File
-            type: file
-            required: true
-            description: An .mp4 for a short, or a .webp/.jpg image for a carousel.
-          - name: poster
-            label: Video cover image (shorts only)
-            type: image
+      - { name: ctaTitle, label: Free sample heading, type: string }
+      - { name: ctaBody, label: Free sample text, type: text }
 
   - name: pricing
     label: Pricing
